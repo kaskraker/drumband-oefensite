@@ -16,15 +16,21 @@ function ctx(){
     var comp = c.createDynamicsCompressor(), out = c.createGain();
     comp.threshold.value = -10; comp.knee.value = 6; comp.ratio.value = 6; comp.attack.value = .002; comp.release.value = .12;
     out.gain.value = .9; out.connect(comp); comp.connect(c.destination);
-    shared.ctx = c; shared.out = out;
+    // klein zaaltje, enkel voor de snare: tegen de droge, kunstmatige klank
+    var n = Math.floor(c.sampleRate * .45), ir = c.createBuffer(2, n, c.sampleRate);
+    for(var ch = 0; ch < 2; ch++){ var d = ir.getChannelData(ch), lp = 0;
+      for(var i = 0; i < n; i++){ lp += ((Math.random()*2-1) - lp) * .45; d[i] = lp * Math.pow(1 - i/n, 3.2) } }
+    var room = c.createConvolver(), send = c.createGain(); room.buffer = ir; send.gain.value = .3;
+    send.connect(room); room.connect(out);
+    shared.ctx = c; shared.out = out; shared.room = send;
   }
   return shared.ctx;
 }
 function loadSamples(){
   if(shared.loading) return shared.loading;
   shared.loading = Promise.all([
-    fetch('audio/drums.json?v=3').then(function(r){return r.json()}),
-    fetch('audio/drums.wav?v=3').then(function(r){return r.arrayBuffer()})
+    fetch('audio/drums.json?v=4').then(function(r){return r.json()}),
+    fetch('audio/drums.wav?v=4').then(function(r){return r.arrayBuffer()})
   ]).then(function(res){
     shared.map = res[0];
     return new Promise(function(ok, bad){ ctx().decodeAudioData(res[1], ok, bad) });
@@ -222,6 +228,7 @@ Player.prototype.hit = function(name, t, gain){
   var src = c.createBufferSource(), g = c.createGain();
   src.buffer = shared.buf; g.gain.value = gain;
   src.connect(g); g.connect(shared.out);
+  if(/^(snare|rim)/.test(name)) g.connect(shared.room);
   src.start(Math.max(t, c.currentTime), s[0], s[1]);
   this.srcs.push({s:src, e:t + s[1]});
 };

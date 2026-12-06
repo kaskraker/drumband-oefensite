@@ -6,13 +6,14 @@ import json, subprocess, sys, numpy as np
 SR = 32000
 BASE = sys.argv[1].rstrip('/') + '/Membranophones/Struck Membranophones/'
 SN = 'Legacy Snares/drum3_marching/snare3_'
+S1 = 'Snare Drum, Modern 1/Snare2_HitSN_'                     # moderne snaredrum mét snaren: voller, langere naklank
 RO = 'Snare Drum, Rope Tension/Low/RopeSnare_low_ns_Main_'      # zonder snaren: tenor/veldtrommel
 BD = 'Bass Drum 1/BDrumNew_hit_'
 # naam: (bestand, lengte in s, instrument). Per instrument een gezamenlijke versterking,
 # zodat zachte lagen hun natuurlijke niveau houden en hun ruis niet opgeblazen wordt.
 LIST = {
-    'snare2a': (SN + 'mp_rr1.wav', .45, 'snare'),
-    'snare3a': (SN + 'f_rr1.wav', .5, 'snare'), 'snare3b': (SN + 'f_rr2.wav', .5, 'snare'),
+    'snare2a': (S1 + 'v6_rr1_Mid.wav', .6, 'snare'),
+    'snare3a': (S1 + 'v7_rr1_Mid.wav', .65, 'snare'), 'snare3b': (S1 + 'v7_rr2_Mid.wav', .65, 'snare'),
     'rim':     (SN + 'click_rr1.wav', .22, 'rim'),
     'tenor1a': (RO + 'vl2_rr1.wav', .8, 'tenor'),
     'tenor2a': (RO + 'vl3_rr1.wav', .85, 'tenor'), 'tenor2b': (RO + 'vl3_rr2.wav', .85, 'tenor'),
@@ -23,19 +24,21 @@ LIST = {
 }
 
 # bas: dieper (+6 dB rond 100 Hz) en minder hol (-5 dB rond 500 Hz)
-EQ = {'bass': 'highpass=f=30,bass=g=6:f=100:w=0.8,equalizer=f=500:t=q:w=1:g=-5'}
+# snare: wat meer body (~200 Hz) en meer snarenglans (~5 kHz)
+EQ = {'snare': 'highpass=f=80,equalizer=f=200:t=q:w=1:g=3,equalizer=f=5000:t=q:w=1:g=2',
+      'bass': 'highpass=f=30,bass=g=6:f=100:w=0.8,equalizer=f=500:t=q:w=1:g=-5'}
 
 def load(path, group=''):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR),
                           '-af', EQ.get(group, 'highpass=f=35'), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).copy()
 
-def shape(x, length):
+def shape(x, length, floor=-46):
     on = int(np.argmax(np.abs(x) > np.abs(x).max() * .05))      # begin van de aanslag
     x = x[max(0, on - int(SR * .002)):][:int(SR * length)].copy()
     # ruispoort: zodra de omhullende onder -46 dB t.o.v. de piek zakt, zacht uitdoven
     env = np.convolve(np.abs(x), np.ones(int(SR * .01)) / int(SR * .01), 'same')
-    below = np.where(env < np.abs(x).max() * 10 ** (-46 / 20))[0]
+    below = np.where(env < np.abs(x).max() * 10 ** (floor / 20))[0]
     below = below[below > int(SR * .03)]
     if len(below): x = x[:below[0]]
     n = len(x); fade = max(int(n * .35), int(SR * .02))
@@ -56,7 +59,7 @@ for k, (f, L, g) in LIST.items():
     if g == 'bass':
         on = int(np.argmax(np.abs(x) > np.abs(x).max() * .05)); lvl = np.abs(x).max()
         x = bass(x[max(0, on - int(SR * .002)):][:int(SR * L)].copy()) * lvl
-    raw[k] = shape(x, L)
+    raw[k] = shape(x, L, -60 if g == 'snare' else -46)   # snare: de snarenruis laten uitrinkelen
 peak = {}
 for k, (f, L, g) in LIST.items(): peak[g] = max(peak.get(g, 0), np.abs(raw[k]).max())
 out, meta, pos = [], {}, 0
