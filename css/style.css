@@ -392,3 +392,13 @@ svg .t.muted{font-weight:600;fill:var(--muted)}
 .ag-txt strong{font-size:1.1rem}
 .ag-txt em{margin-left:10px;font-style:normal;font-size:.8rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
 .ag-txt p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+
+.agmore{margin-top:12px;max-width:720px}
+.agmore summary{cursor:pointer;font-weight:700;color:var(--red);padding:6px 0}
+.agmore .agenda{margin-top:10px}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:720px;margin:8px 0 40px;padding:24px 28px;background:var(--red);color:var(--bone);border-radius:10px;text-decoration:none;transition:background .15s,transform .15s}
+.cta:hover{background:var(--red-dark);transform:translateY(-2px)}
+.cta small{display:block;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-size:.8rem}
+.cta b{font-family:var(--display);text-transform:uppercase;font-size:1.6rem;line-height:1.1}
+.cta i{font-style:normal;font-size:2rem;font-weight:700}
+.ag-nota{max-width:720px;margin:-6px 0 16px;color:var(--muted)}

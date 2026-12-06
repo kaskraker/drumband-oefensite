@@ -14,19 +14,19 @@ window.DATA = {
    "datum": "2026-12-18",
    "titel": "Cityrun",
    "voor": "gevorderd",
-   "tekst": "Uur en plaats volgen nog."
+   "tekst": "Op vrijdag 18 december gaat de cityrun terug door en we zijn opnieuw gevraagd om met de drumband deel te nemen. Dit is enkel voor de gevorderden. Uur en plaats waar we staan volgen nog. Geef je aanwezigheid zo snel mogelijk door, zodat Kristof en Kasper de partituren kunnen verdelen."
   },
   {
    "datum": "2026-12-19",
    "titel": "Kerstmarkt Ingelmunster",
    "voor": "allen",
-   "tekst": "Helpende handen gezocht tussen 14u en 18.30u. Geef een seintje aan Marte."
+   "tekst": "Onze vereniging staat op de kerstmarkt, met een stand met pannenkoeken en chocomelk en een drankstand. Marte is de trekkende kracht en zoekt nog helpende handen tussen 14u en 18.30u. Leden en/of ouders die willen helpen, geven een seintje aan Marte of aan de werkgroep."
   },
   {
    "datum": "2026-12-20",
    "titel": "Kerstconcert",
    "voor": "allen",
-   "tekst": "In de Cultuurfabriek, gratis. We spelen afwisselend met de Muziekfabriek. Breng familie en vrienden mee!"
+   "tekst": "Ons kerstconcert gaat door in de Cultuurfabriek. Net zoals vorig jaar musiceren we afwisselend met de Muziekfabriek. Het optreden is gratis en voor zowel starters als gevorderden. Maak maar reclame bij familie en vrienden! Uur en meer info volgen later. Geef je aanwezigheid zo snel mogelijk door, zodat Kristof en Kasper de partituren kunnen verdelen."
   },
   {
    "datum": "2026-12-26",
@@ -54,6 +54,7 @@ window.DATA = {
    "voor": "allen"
   }
  ],
+ "agendaNota": "Bedankt voor jullie knappe prestatie op Cecilia, het was een zalige dag! Er staat nog heel wat op de planning voor we 2026 kunnen uitzwaaien.",
  "pieces": [
   {
    "id": "walz-macabre",

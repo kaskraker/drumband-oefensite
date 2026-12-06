@@ -14,7 +14,7 @@ var level = store.get('level','gevorderd'); if(level!=='starter' && level!=='gev
 var inLevel = function(x){return x.levels.indexOf(level)>-1};
 var partsOf = function(p){return p.parts.filter(function(x){return !x.levels || inLevel(x)})};
 var video = {bpm:110, letter:'intro', loop:true};
-var current = {piece:null, part:null, single:false, basics:false, view:''};
+var current = {oef:false, piece:null, part:null, single:false, basics:false, view:''};
 var inlineMount = null;
 
 function findPiece(id){return DATA.pieces.filter(function(p){return p.id===id})[0]}
@@ -24,28 +24,16 @@ function dlLink(file, label){
   return '<a class="dl" href="'+enc(file)+'" download="'+esc(label)+'.pdf" aria-label="Download '+esc(label)+'">'+ICON_DL+'</a>';
 }
 
-function home(){
+function oefenPage(){
   var tiles = function(list, cls){return '<div class="pcards">'+list.map(function(p){
     return '<a class="pcard '+cls+'" href="#'+p.id+'">'+(p.tag?'<span class="ptag">'+esc(p.tag)+'</span>':'')+
       '<h3>'+esc(p.title)+'</h3>'+(p.parts.length>3?'<span class="pcount">'+p.parts.length+' partijen</span>':'<span class="pcount">'+p.parts.map(function(x){return esc(x.name)}).join(' · ')+'</span>')+'<span class="parrow" aria-hidden="true">→</span></a>'}).join('')+'</div>'};
   var by = function(st){return DATA.pieces.filter(function(p){return p.status===st && inLevel(p)})};
   var xmas = by('kerstconcert'), now = by('actueel'), cls = by('classic'), arch = by('archief');
-  var h = '', today = new Date().toISOString().slice(0,10);
-  (DATA.meldingen||[]).forEach(function(m){
-    if((m.level && m.level!==level) || (m.tot && today>m.tot)) return;
-    h += '<a class="notice" href="#'+esc(m.piece)+'"><span>'+esc(m.label)+' <b>'+esc(m.tekst)+'</b></span><u>'+esc(m.knop)+' →</u></a>';
-  });
+  var h = '<a class="back" href="#">← Info</a><div class="piece-head"><h1>Oefenen</h1></div>';
   if(xmas.length) h += '<section class="block"><h2>Voor het kerstconcert</h2>'+tiles(xmas,'feature')+'</section>';
   if(now.length) h += '<section class="block"><h2>Nu aan de beurt</h2>'+tiles(now,'')+'</section>';
   if(cls.length) h += '<section class="block"><h2>Classics</h2>'+tiles(cls,'')+'</section>';
-  var ag = (DATA.agenda||[]).filter(function(a){ return a.datum>=today && (a.voor==='allen' || a.voor===level) });
-  if(ag.length){
-    var MND = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
-    h += '<section class="block"><h2>Agenda</h2><ul class="agenda">'+ag.map(function(a){
-      var dt = a.datum.split('-');
-      return '<li><div class="ag-date"><b>'+(+dt[2])+'</b><span>'+MND[+dt[1]-1]+'</span></div><div class="ag-txt"><strong>'+esc(a.titel)+'</strong>'+
-        (a.voor!=='allen'?'<em>Enkel '+(a.voor==='gevorderd'?'gevorderden':'starters')+'</em>':'')+(a.tekst?'<p>'+esc(a.tekst)+'</p>':'')+'</div></li>'}).join('')+'</ul></section>';
-  }
   var groups = {}, order = [];
   DATA.oefeningen.filter(inLevel).forEach(function(d){ if(!groups[d.group]){groups[d.group]=[];order.push(d.group)} groups[d.group].push(d) });
   if(order.length){
@@ -63,9 +51,28 @@ function home(){
 }
 
 
+function home(){
+  var h = '', today = new Date().toISOString().slice(0,10);
+  (DATA.meldingen||[]).forEach(function(m){
+    if((m.level && m.level!==level) || (m.tot && today>m.tot)) return;
+    h += '<a class="notice" href="#'+esc(m.piece)+'"><span>'+esc(m.label)+' <b>'+esc(m.tekst)+'</b></span><u>'+esc(m.knop)+' →</u></a>';
+  });
+  var ag = (DATA.agenda||[]).filter(function(a){ return a.datum>=today && (a.voor==='allen' || a.voor===level) });
+  if(ag.length){
+    var MND = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+    var row = function(a){ var dt = a.datum.split('-');
+      return '<li><div class="ag-date"><b>'+(+dt[2])+'</b><span>'+MND[+dt[1]-1]+'</span></div><div class="ag-txt"><strong>'+esc(a.titel)+'</strong>'+
+        (a.voor!=='allen'?'<em>Enkel '+(a.voor==='gevorderd'?'gevorderden':'starters')+'</em>':'')+(a.tekst?'<p>'+esc(a.tekst)+'</p>':'')+'</div></li>' };
+    h += '<section class="block"><h2>Agenda</h2>'+(DATA.agendaNota?'<p class="ag-nota">'+esc(DATA.agendaNota)+'</p>':'')+'<ul class="agenda">'+ag.slice(0,4).map(row).join('')+'</ul>'+
+      (ag.length>4?'<details class="agmore"><summary>Rest van de agenda ('+(ag.length-4)+')</summary><ul class="agenda">'+ag.slice(4).map(row).join('')+'</ul></details>':'')+'</section>';
+  }
+  h += '<a class="cta" href="#oefenen"><span><small>Aan de slag</small><b>Naar het oefenen</b></span><i aria-hidden="true">→</i></a>';
+  return h;
+}
+
 /* ---------- de basics (starters) ---------- */
 function basicsPage(){
-  return '<a class="back" href="#">← Terug</a><div class="piece-head"><h1>De basics</h1></div>'+window.BASICS_HTML;
+  return '<a class="back" href="#oefenen">← Terug</a><div class="piece-head"><h1>De basics</h1></div>'+window.BASICS_HTML;
 }
 
 function wireBasics(){
@@ -87,14 +94,14 @@ function syncRl(){
 
 /* stap 1: instrument kiezen */
 function choosePage(p){
-  return '<a class="back" href="#">← Terug</a><div class="piece-head"><h1>'+esc(p.title)+'</h1></div>'+
+  return '<a class="back" href="#oefenen">← Terug</a><div class="piece-head"><h1>'+esc(p.title)+'</h1></div>'+
     '<section class="sec"><h2>Kies je instrument</h2><div class="picks">'+partsOf(p).map(function(x){
       return '<a class="pick" href="#'+p.id+'/'+stem(x.file)+'">'+esc(x.name)+'</a>'}).join('')+'</div></section>';
 }
 
 /* stap 2: video en partituur voor dat instrument */
 function instrumentPage(p, part, single){
-  var h = '<a class="back" href="#'+(single?'':p.id)+'">← '+(single?'Terug':esc(p.title))+'</a>'+
+  var h = '<a class="back" href="#'+(single?'oefenen':p.id)+'">← '+(single?'Terug':esc(p.title))+'</a>'+
     '<div class="piece-head"><h1>'+esc(p.title)+'</h1>'+(single?'':'<p class="inst">'+esc(part.name)+'</p>')+'</div>';
   if(part.listen) h += '<section class="sec"><h2>Luister mee</h2><div class="lesson"><audio class="aud" controls preload="metadata" src="'+enc(part.listen)+'"></audio></div></section>';
   if(part.videos) h += videoSection(part);
@@ -138,7 +145,7 @@ function draw(){
   if(player){ player.destroy(); player = null; }
   if(mini.parentNode !== document.body) document.body.appendChild(mini);
   var c = current;
-  $('#main').innerHTML = c.basics ? basicsPage() : c.part ? instrumentPage(c.piece, c.part, c.single) : c.piece ? choosePage(c.piece) : home();
+  $('#main').innerHTML = c.basics ? basicsPage() : c.part ? instrumentPage(c.piece, c.part, c.single) : c.piece ? choosePage(c.piece) : c.oef ? oefenPage() : home();
   each('[data-metro]', function(b){b.onclick=function(){setBpm(+b.dataset.metro); start(); setPanel(true)}});
   if(c.basics) wireBasics();
   var v = $('#vid');
@@ -174,7 +181,7 @@ function syncLevel(){ each('[data-level]', function(b){ b.setAttribute('aria-pre
 each('[data-level]', function(b){
   b.onclick = function(){
     level = b.dataset.level; store.set('level', level);
-    if(location.hash) location.hash = '';
+    if(location.hash && location.hash !== '#oefenen') location.hash = '';
     current.view = ''; route();
   };
 });
@@ -182,10 +189,10 @@ function route(){
   var parts = decodeURIComponent(location.hash.slice(1)).split('/');
   var first = parts[0], second = parts[1];
   if(first==='starters' || first==='gevorderden'){ level = first==='starters' ? 'starter' : 'gevorderd'; store.set('level', level); first = ''; second = ''; }
-  var piece = null, part = null, doc = null, single = false, basics = (first==='basics');
+  var piece = null, part = null, doc = null, single = false, basics = (first==='basics'), oef = (first==='oefenen');
   if(first==='oefeningen'){
     if(second) doc = DATA.oefeningen.filter(function(d){return stem(d.file)===second})[0];
-  } else if(first){
+  } else if(first && !oef){
     piece = findPiece(first) || null;
     if(piece){
       var vis = partsOf(piece);
@@ -194,9 +201,9 @@ function route(){
     }
   }
   syncLevel();
-  var view = basics ? 'basics' : piece ? piece.id+'/'+(part?stem(part.file):'') : 'home-'+level;
+  var view = basics ? 'basics' : piece ? piece.id+'/'+(part?stem(part.file):'') : (oef ? 'oefenen-' : 'home-')+level;
   if(view !== current.view){
-    current.view = view; current.piece = piece; current.part = part; current.single = single; current.basics = basics;
+    current.view = view; current.piece = piece; current.part = part; current.single = single; current.basics = basics; current.oef = oef;
     video.letter = 'intro'; draw(); window.scrollTo(0,0);
   }
   if(doc) openViewer(doc.file, doc.title, doc.title); else closeViewer();
