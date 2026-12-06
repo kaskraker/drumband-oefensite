@@ -1,32 +1,34 @@
 window.DATA = {
- "meldingen": [
-  {
-   "level": "starter",
-   "label": "Programma Kerstconcert 20 december:",
-   "tekst": "Dynamiet",
-   "knop": "klik hier",
-   "tot": "2026-12-20",
-   "piece": "dynamiet"
-  }
- ],
- "agenda": [
+ "werkgroep": "Kasper, Kristof, Lore en Vincent",
+ "events": [
   {
    "datum": "2026-12-18",
    "titel": "Cityrun",
    "voor": "gevorderd",
-   "tekst": "Op vrijdag 18 december gaat de cityrun terug door en we zijn opnieuw gevraagd om met de drumband deel te nemen. Dit is enkel voor de gevorderden. Uur en plaats waar we staan volgen nog. Geef je aanwezigheid zo snel mogelijk door, zodat Kristof en Kasper de partituren kunnen verdelen."
+   "optreden": true,
+   "uur": "",
+   "plaats": "",
+   "tekst": "De cityrun gaat terug door en we zijn opnieuw gevraagd om met de drumband deel te nemen. Uur en plaats waar we staan volgen nog. Geef je aanwezigheid zo snel mogelijk door, zodat Kristof en Kasper de nodige partituren kunnen verdelen.",
+   "programma": []
   },
   {
    "datum": "2026-12-19",
    "titel": "Kerstmarkt Ingelmunster",
    "voor": "allen",
-   "tekst": "Onze vereniging staat op de kerstmarkt, met een stand met pannenkoeken en chocomelk en een drankstand. Marte is de trekkende kracht en zoekt nog helpende handen tussen 14u en 18.30u. Leden en/of ouders die willen helpen, geven een seintje aan Marte of aan de werkgroep."
+   "uur": "14u – 18.30u",
+   "tekst": "Onze vereniging staat op de kerstmarkt, met een stand met pannenkoeken en chocomelk en een drankstand. Marte zoekt nog helpende handen tussen 14u en 18.30u. Leden en ouders die willen helpen, geven een seintje aan Marte of aan de werkgroep."
   },
   {
    "datum": "2026-12-20",
    "titel": "Kerstconcert",
    "voor": "allen",
-   "tekst": "Ons kerstconcert gaat door in de Cultuurfabriek. Net zoals vorig jaar musiceren we afwisselend met de Muziekfabriek. Het optreden is gratis en voor zowel starters als gevorderden. Maak maar reclame bij familie en vrienden! Uur en meer info volgen later. Geef je aanwezigheid zo snel mogelijk door, zodat Kristof en Kasper de partituren kunnen verdelen."
+   "optreden": true,
+   "plaats": "Cultuurfabriek",
+   "uur": "",
+   "tekst": "Net zoals vorig jaar musiceren we afwisselend met de Muziekfabriek. Het optreden is gratis: maak maar reclame bij familie en vrienden! Uur volgt nog. Geef je aanwezigheid zo snel mogelijk door, zodat Kristof en Kasper de nodige partituren kunnen verdelen.",
+   "programma": [
+    "dynamiet"
+   ]
   },
   {
    "datum": "2026-12-26",
@@ -46,7 +48,9 @@ window.DATA = {
   {
    "datum": "2027-01-30",
    "titel": "Bibbertocht",
-   "voor": "gevorderd"
+   "voor": "gevorderd",
+   "optreden": true,
+   "programma": []
   },
   {
    "datum": "2027-03-20",
@@ -54,7 +58,48 @@ window.DATA = {
    "voor": "allen"
   }
  ],
- "agendaNota": "Bedankt voor jullie knappe prestatie op Cecilia, het was een zalige dag! Er staat nog heel wat op de planning voor we 2026 kunnen uitzwaaien.",
+ "nieuws": [
+  {
+   "datum": "2026-11-12",
+   "bron": "Nieuwsbrief november",
+   "titel": "Bedankt voor Cecilia!",
+   "voor": "allen",
+   "tekst": [
+    "Bedankt allemaal voor de knappe prestatie op Cecilia! Het was een zalige dag.",
+    "Dat smaakt naar meer, en er staat nog heel wat op de planning voor we 2026 kunnen uitzwaaien."
+   ]
+  },
+  {
+   "datum": "2026-11-12",
+   "bron": "Nieuwsbrief november",
+   "titel": "Aanwezigheid cityrun en kerstconcert",
+   "voor": "allen",
+   "tekst": [
+    "Op vrijdag 18 december is de cityrun (enkel gevorderden) en op zondag 20 december het kerstconcert in de Cultuurfabriek (starters en gevorderden).",
+    "Geef voor beide optredens zo snel mogelijk je aanwezigheid door, zodat Kristof en Kasper de nodige partituren kunnen verdelen."
+   ]
+  },
+  {
+   "datum": "2026-11-12",
+   "bron": "Nieuwsbrief november",
+   "titel": "Helpers gezocht voor de kerstmarkt",
+   "voor": "allen",
+   "tekst": [
+    "Op zaterdag 19 december staat onze vereniging op de kerstmarkt in Ingelmunster, met een stand met pannenkoeken en chocomelk en een drankstand.",
+    "Marte is de trekkende kracht en zoekt nog helpende handen tussen 14u en 18.30u. Leden en ouders die willen helpen, geven een seintje aan Marte of aan de werkgroep."
+   ]
+  },
+  {
+   "datum": "2026-11-12",
+   "bron": "Nieuwsbrief november",
+   "titel": "Nieuw: de oefensite",
+   "voor": "allen",
+   "tekst": [
+    "Stukken inoefenen is niet altijd evident, zeker zonder notenleer. Dat is absoluut geen probleem! Daarom maakten Kristof en Kasper deze oefensite.",
+    "Je zoekt je stuk en je instrument op, en je ziet en hoort je partij. Je kan traag en op tempo meespelen en zo thuis verder oefenen. Veel luister- en vooral oefenplezier!"
+   ]
+  }
+ ],
  "pieces": [
   {
    "id": "walz-macabre",
@@ -539,7 +584,7 @@ window.DATA = {
    "id": "dynamiet",
    "beats": 4,
    "title": "Dynamiet",
-   "status": "kerstconcert",
+   "status": "actueel",
    "color": "burgundy",
    "parts": [
     {
@@ -559,8 +604,7 @@ window.DATA = {
    "bpm": [
     100
    ],
-   "score": "score/dynamiet.json?v=2",
-   "tag": "Kerstconcert 20 dec"
+   "score": "score/dynamiet.json"
   }
  ],
  "oefeningen": [
