@@ -27,7 +27,7 @@ function dlLink(file, label){
 function home(){
   var tiles = function(list, cls){return '<div class="pcards">'+list.map(function(p){
     return '<a class="pcard '+cls+'" href="#'+p.id+'">'+(p.tag?'<span class="ptag">'+esc(p.tag)+'</span>':'')+
-      '<h3>'+esc(p.title)+'</h3><span class="pparts">'+p.parts.map(function(x){return '<i>'+esc(x.name)+'</i>'}).join('')+'</span><span class="parrow" aria-hidden="true">→</span></a>'}).join('')+'</div>'};
+      '<h3>'+esc(p.title)+'</h3>'+(p.parts.length>3?'<span class="pcount">'+p.parts.length+' partijen</span>':'<span class="pcount">'+p.parts.map(function(x){return esc(x.name)}).join(' · ')+'</span>')+'<span class="parrow" aria-hidden="true">→</span></a>'}).join('')+'</div>'};
   var by = function(st){return DATA.pieces.filter(function(p){return p.status===st && inLevel(p)})};
   var xmas = by('kerstconcert'), now = by('actueel'), cls = by('classic'), arch = by('archief');
   var h = '', today = new Date().toISOString().slice(0,10);

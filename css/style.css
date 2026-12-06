@@ -382,3 +382,4 @@ svg .t.muted{font-weight:600;fill:var(--muted)}
 .ptag{align-self:flex-start;padding:3px 10px;background:var(--red);color:var(--bone);border-radius:4px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .pcard.feature{border-color:var(--red);padding-top:24px}
 .pcard.feature h3{font-size:2rem}
+.pcount{font-size:.95rem;font-weight:700;color:var(--muted);padding-right:34px}
