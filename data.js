@@ -513,7 +513,7 @@ window.DATA = {
    "bpm": [
     100
    ],
-   "score": "score/dynamiet.json",
+   "score": "score/dynamiet.json?v=2",
    "tag": "Kerstconcert 20 dec"
   }
  ],
