@@ -40,7 +40,7 @@ function head(title, sub, back){
 
 /* ---------- Nu ---------- */
 function pageNu(){
-  var h = head('Nu', level==='starter' ? 'Starters' : 'Gevorderden');
+  var h = head('Nu', level==='starter' ? 'Starters' : 'Gevorderden') + '<div class="cols"><div class="col">';
   var g = nextGig(), prog = program(g);
   if(g){
     h += '<article class="card hero">'+
@@ -55,12 +55,12 @@ function pageNu(){
     var lpart = lp.parts.filter(function(x){return stem(x.file)===last.split('/')[1]})[0];
     if(lpart && inLevel(lpart)) h += '<a class="card resume" href="#'+last+'"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><span><small>Verder oefenen</small><b>'+esc(lp.title)+' · '+esc(lpart.name)+'</b></span>'+CHEV+'</a>';
   }
+  h += '<a class="card go" href="#oefenen"><span><small>Partituren, video\'s en meespelen</small><b>Naar het oefenen</b></span>'+CHEV+'</a></div><div class="col">';
   var soon = upcoming().filter(function(e){return e!==g}).slice(0,3);
-  if(soon.length) h += '<section class="block"><div class="bhead"><h2>Binnenkort</h2><a href="#agenda">Hele agenda</a></div><div class="card list">'+soon.map(eventRow).join('')+'</div></section>';
+  if(soon.length) h += '<section class="block soon"><div class="bhead"><h2>Binnenkort</h2><a href="#agenda">Hele agenda</a></div><div class="card list">'+soon.map(eventRow).join('')+'</div></section>';
   var news = (DATA.nieuws||[]).filter(forMe).slice(0,2);
-  if(news.length) h += '<section class="block"><div class="bhead"><h2>Nieuws</h2><a href="#nieuws">Alle nieuws</a></div>'+news.map(newsCard).join('')+'</section>';
-  h += '<a class="card go" href="#oefenen"><span><small>Partituren, video\'s en meespelen</small><b>Naar het oefenen</b></span>'+CHEV+'</a>';
-  return h;
+  if(news.length) h += '<section class="block newsb"><div class="bhead"><h2>Nieuws</h2><a href="#nieuws">Alle nieuws</a></div>'+news.map(newsCard).join('')+'</section>';
+  return h + '</div></div>';
 }
 function pieceRow(p){
   var mp = myPart(p);
@@ -217,6 +217,7 @@ function draw(){
     inlineMount = mountPdf($('#inline-pdf'), c.part.file, null, function(h){ if(player) player.page(h) });
   } else if(c.part) inlineMount = mountPdf($('#inline-pdf'), c.part.file, null);
   document.body.classList.toggle('wide', !!c.part);
+  document.body.dataset.page = c.part||c.piece ? 'stuk' : c.basics ? 'basics' : c.tab;
   updatePresets(); updateMini(); syncTabs();
 }
 
@@ -225,7 +226,9 @@ var TABS = ['nu','oefenen','agenda','metronoom'];
 function syncTabs(){
   var t = (current.piece || current.basics) ? 'oefenen' : current.tab;
   each('.tab', function(a){ a.setAttribute('aria-current', a.dataset.t===t ? 'page' : 'false') });
-  $('#tabs').style.setProperty('--i', TABS.indexOf(t));
+  var bar = $('#tabs'), cur = bar.querySelector('.tab[data-t="'+t+'"]');
+  bar.style.setProperty('--i', TABS.indexOf(t));
+  if(cur){ bar.style.setProperty('--sw', cur.offsetWidth+'px'); bar.style.setProperty('--sx', (cur.offsetLeft-4)+'px'); }
 }
 function syncLevel(){
   each('[data-level]', function(b){ b.setAttribute('aria-pressed', String(b.dataset.level===level)) });
@@ -245,6 +248,11 @@ $('#tabs').addEventListener('click', function(e){
   var target = a.getAttribute('href');
   if((location.hash || '#') === target){ e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); }
 });
+
+var mqWide = window.matchMedia('(min-width:900px)');
+function placeTabs(){ var t = $('#tabs'), hd = $('.top'); if(mqWide.matches){ if(t.parentNode!==hd) hd.insertBefore(t, $('.lvl')) } else if(t.parentNode!==document.body) document.body.appendChild(t); if(current.view) syncTabs() }
+if(mqWide.addEventListener) mqWide.addEventListener('change', placeTabs); else mqWide.addListener(placeTabs);
+placeTabs();
 
 /* ---------- routing ---------- */
 function route(){
@@ -395,6 +403,7 @@ function paint(){
   M.raf = requestAnimationFrame(paint);
 }
 function setRunUi(on){
+  setTimeout(syncTabs, 0);
   ['#mgo','#vm-go'].forEach(function(s){ var b=$(s); b.classList.toggle('on', on); b.setAttribute('aria-label', on?'Metronoom stoppen':'Metronoom starten') });
   $('#mgo .mx-golbl').textContent = on ? 'Stop' : 'Start';
   $('.tab[data-t="metronoom"]').classList.toggle('live', on); setBpm(M.bpm);
@@ -501,4 +510,6 @@ function checkVersion(){
 document.addEventListener('visibilitychange', function(){ if(!document.hidden) checkVersion() });
 
 buildDots(); setBpm(M.bpm); route(); checkVersion();
+if(document.fonts) document.fonts.ready.then(syncTabs);
+window.addEventListener('resize', syncTabs);
 })();
