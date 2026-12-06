@@ -38,6 +38,14 @@ function home(){
   if(xmas.length) h += '<section class="block"><h2>Voor het kerstconcert</h2>'+tiles(xmas,'feature')+'</section>';
   if(now.length) h += '<section class="block"><h2>Nu aan de beurt</h2>'+tiles(now,'')+'</section>';
   if(cls.length) h += '<section class="block"><h2>Classics</h2>'+tiles(cls,'')+'</section>';
+  var ag = (DATA.agenda||[]).filter(function(a){ return a.datum>=today && (a.voor==='allen' || a.voor===level) });
+  if(ag.length){
+    var MND = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+    h += '<section class="block"><h2>Agenda</h2><ul class="agenda">'+ag.map(function(a){
+      var dt = a.datum.split('-');
+      return '<li><div class="ag-date"><b>'+(+dt[2])+'</b><span>'+MND[+dt[1]-1]+'</span></div><div class="ag-txt"><strong>'+esc(a.titel)+'</strong>'+
+        (a.voor!=='allen'?'<em>Enkel '+(a.voor==='gevorderd'?'gevorderden':'starters')+'</em>':'')+(a.tekst?'<p>'+esc(a.tekst)+'</p>':'')+'</div></li>'}).join('')+'</ul></section>';
+  }
   var groups = {}, order = [];
   DATA.oefeningen.filter(inLevel).forEach(function(d){ if(!groups[d.group]){groups[d.group]=[];order.push(d.group)} groups[d.group].push(d) });
   if(order.length){

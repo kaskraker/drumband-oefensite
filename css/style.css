@@ -383,3 +383,12 @@ svg .t.muted{font-weight:600;fill:var(--muted)}
 .pcard.feature{border-color:var(--red);padding-top:24px}
 .pcard.feature h3{font-size:2rem}
 .pcount{font-size:.95rem;font-weight:700;color:var(--muted);padding-right:34px}
+
+.agenda{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:720px}
+.agenda li{display:flex;gap:18px;align-items:center;padding:12px 18px 12px 12px;background:var(--paper);border:2px solid var(--line);border-radius:8px}
+.ag-date{flex:none;width:62px;padding:6px 0;background:var(--red);color:var(--bone);border-radius:6px;text-align:center;line-height:1.05}
+.ag-date b{display:block;font-family:var(--display);font-size:1.5rem}
+.ag-date span{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.ag-txt strong{font-size:1.1rem}
+.ag-txt em{margin-left:10px;font-style:normal;font-size:.8rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.ag-txt p{margin:2px 0 0;color:var(--muted);font-size:.95rem}

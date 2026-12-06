@@ -9,6 +9,51 @@ window.DATA = {
    "piece": "dynamiet"
   }
  ],
+ "agenda": [
+  {
+   "datum": "2026-12-18",
+   "titel": "Cityrun",
+   "voor": "gevorderd",
+   "tekst": "Uur en plaats volgen nog."
+  },
+  {
+   "datum": "2026-12-19",
+   "titel": "Kerstmarkt Ingelmunster",
+   "voor": "allen",
+   "tekst": "Helpende handen gezocht tussen 14u en 18.30u. Geef een seintje aan Marte."
+  },
+  {
+   "datum": "2026-12-20",
+   "titel": "Kerstconcert",
+   "voor": "allen",
+   "tekst": "In de Cultuurfabriek, gratis. We spelen afwisselend met de Muziekfabriek. Breng familie en vrienden mee!"
+  },
+  {
+   "datum": "2026-12-26",
+   "titel": "Geen repetitie",
+   "voor": "allen"
+  },
+  {
+   "datum": "2027-01-02",
+   "titel": "Start 2de semester",
+   "voor": "allen"
+  },
+  {
+   "datum": "2027-01-10",
+   "titel": "Nieuwjaarsreceptie",
+   "voor": "allen"
+  },
+  {
+   "datum": "2027-01-30",
+   "titel": "Bibbertocht",
+   "voor": "gevorderd"
+  },
+  {
+   "datum": "2027-03-20",
+   "titel": "Teambuilding",
+   "voor": "allen"
+  }
+ ],
  "pieces": [
   {
    "id": "walz-macabre",
