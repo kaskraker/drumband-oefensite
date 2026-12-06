@@ -365,10 +365,12 @@ svg .t.muted{font-weight:600;fill:var(--muted)}
 .alt select{min-height:46px;padding:0 12px;border:2px solid var(--line);border-radius:4px;background:var(--paper);font:600 1rem var(--body);color:var(--ink)}
 .alt.on select{border-color:var(--red);background:var(--red);color:var(--bone)}
 
-.notice{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:center;margin-bottom:36px;padding:14px 20px;background:var(--ink);color:var(--bone);border-radius:6px;text-decoration:none;font-size:1.05rem;border-left:8px solid #f2b705}
-.notice b{color:#f2b705}
-.notice u{font-weight:700;color:#f2b705;text-underline-offset:3px}
-.notice:hover u{color:#fff}
+.notice{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;margin-bottom:36px;padding:12px 14px 12px 22px;background:var(--red);color:var(--bone);border-radius:999px;text-decoration:none;font-size:1.1rem;box-shadow:0 4px 14px rgba(186,12,47,.25)}
+.notice b{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em}
+.notice u{text-decoration:none;font-weight:700;padding:8px 18px;background:var(--bone);color:var(--red);border-radius:999px;white-space:nowrap}
+.notice:hover{background:var(--red-dark)}
+.notice:hover u{background:#fff}
+
 .pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .pcard{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 24px 20px 30px;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:8px;text-decoration:none;overflow:hidden;transition:border-color .15s,transform .15s,box-shadow .15s}
 .pcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--red)}
@@ -377,6 +379,6 @@ svg .t.muted{font-weight:600;fill:var(--muted)}
 .pparts{display:flex;flex-wrap:wrap;gap:6px;padding-right:34px}
 .pparts i{font-style:normal;font-size:.85rem;font-weight:700;padding:3px 10px;border:1.5px solid var(--line);border-radius:999px;color:var(--muted)}
 .parrow{position:absolute;right:20px;bottom:18px;font-size:1.5rem;color:var(--red);font-weight:700}
-.ptag{align-self:flex-start;padding:3px 10px;background:#f2b705;color:var(--ink);border-radius:4px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ptag{align-self:flex-start;padding:3px 10px;background:var(--red);color:var(--bone);border-radius:4px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .pcard.feature{border-color:var(--red);padding-top:24px}
 .pcard.feature h3{font-size:2rem}
