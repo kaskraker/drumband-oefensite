@@ -145,7 +145,7 @@ function draw(){
   if($('#alt')) $('#alt').onchange = function(e){ if(e.target.value) setBpmVideo(+e.target.value) };
   each('[data-letter]', function(b){b.onclick=function(){video.letter=b.dataset.letter; draw()}});
   if(c.part && hasPlayer(c.piece, c.part)){
-    player = new Player({id:c.piece.id, score:c.piece.score, voice:c.part.voice, partName:c.part.name, pdf:c.part.file, goal:c.piece.bpm, bar:$('#pl-bar'), set:$('#pl-set')});
+    player = new Player({id:c.piece.id, score:c.piece.score, voice:c.part.voice, partName:c.part.name, pdf:c.part.file, goal:c.piece.bpm, voices:c.piece.parts.map(function(x){return x.voice}), bar:$('#pl-bar'), set:$('#pl-set')});
     inlineMount = mountPdf($('#inline-pdf'), c.part.file, null, function(h){ if(player) player.page(h) });
   } else if(c.part) inlineMount = mountPdf($('#inline-pdf'), c.part.file, null);
   updatePresets(); updateMini();

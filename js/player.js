@@ -59,7 +59,7 @@ function Player(opts){
 }
 
 Player.prototype.render = function(){
-  var P = this, others = Object.keys(NAMES).filter(function(v){ return v !== P.voice }).map(function(v){ return NAMES[v] });
+  var P = this, others = Object.keys(NAMES).filter(function(v){ return v !== P.voice && (!P.o.voices || P.o.voices.indexOf(v) > -1) }).map(function(v){ return NAMES[v] });
   var steps = [60,70,80,90,100,110,120];
   if(P.o.goal) P.o.goal.forEach(function(g){ if(steps.indexOf(g)<0) steps.push(g) });
   steps.sort(function(a,b){return a-b});

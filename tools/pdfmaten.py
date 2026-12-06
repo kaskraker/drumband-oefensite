@@ -19,16 +19,23 @@ def measures(path):
             for l in vt:
                 if abs((l['bottom'] - l['top']) - bar_h) < .3:
                     rows[round(l['top'], 1)].append((l['x0'], l.get('linewidth', 1)))
-            for top in sorted(rows):
+            hz = [l for l in pg.lines if abs(l['top'] - l['bottom']) < .5]
+            for ri, top in enumerate(sorted(rows)):
                 xs = sorted(rows[top])
+                first_thick = xs[0][1] > 2
+                # eerste maat van een regel zonder eigen beginstreep: begint na de sleutel
+                left = min([l['x0'] for l in hz if top - 2 <= l['top'] <= top + bar_h + 2] or [xs[0][0]])
                 # dubbele strepen (dun + dik) samenvoegen tot de dunne streep
-                b = []
+                b, lastx = [], None
                 for x, w in xs:
-                    if b and x - b[-1][0] < 6:
+                    if b and x - lastx < 6:
+                        lastx = x
                         if w < b[-1][1]: b[-1] = (x, w)
                         continue
-                    b.append((x, w))
+                    b.append((x, w)); lastx = x
                 xs = [x for x, _ in b]
+                if xs[0] - left > 25 and not (first_thick and pi == 0 and ri == 0):
+                    xs.insert(0, left + 22)
                 y0, y1 = top - 26, top + bar_h + 18
                 for a, c in zip(xs, xs[1:]):
                     out.append([pi, round(a / W, 4), round(y0 / H, 4), round(c / W, 4), round(y1 / H, 4)])

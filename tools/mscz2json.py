@@ -71,8 +71,9 @@ def main():
         path, _, idx = f.partition(':')
         ms = staff_data(load(path), int(idx or 1))
         if ref is None: ref = ms
+        if not any(m['start'] or m['end'] for m in ref) and any(m['start'] or m['end'] for m in ms): ref = ms
         assert len(ms) == len(ref), f'{name}: {len(ms)} maten i.p.v. {len(ref)}'
-        parts[name] = [m['notes'] for m in ms]
+        if not name.startswith('_'): parts[name] = [m['notes'] for m in ms]  # _naam = enkel voor maatnummers/herhalingen
     data = {
         'measures': [{'len': m['len'], **({'mark': m['mark']} if 'mark' in m else {})} for m in ref],
         'seq': build_seq(ref),

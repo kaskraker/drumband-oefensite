@@ -478,6 +478,32 @@ window.DATA = {
    "levels": [
     "gevorderd"
    ]
+  },
+  {
+   "id": "dynamiet",
+   "beats": 4,
+   "title": "Dynamiet",
+   "status": "actueel",
+   "color": "burgundy",
+   "parts": [
+    {
+     "name": "Bas drum",
+     "file": "files/dynamiet/bas-drum.pdf",
+     "voice": "bas"
+    },
+    {
+     "name": "Snare drum",
+     "file": "files/dynamiet/snare-drum.pdf",
+     "voice": "snare"
+    }
+   ],
+   "levels": [
+    "starter"
+   ],
+   "bpm": [
+    100
+   ],
+   "score": "score/dynamiet.json"
   }
  ],
  "oefeningen": [
