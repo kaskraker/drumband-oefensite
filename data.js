@@ -1,4 +1,13 @@
 window.DATA = {
+ "meldingen": [
+  {
+   "level": "starter",
+   "titel": "Kerstconcert 20 december",
+   "tekst": "We spelen Dynamiet op het kerstconcert op 20 december. Oefen goed!",
+   "tot": "2026-12-20",
+   "piece": "dynamiet"
+  }
+ ],
  "pieces": [
   {
    "id": "walz-macabre",

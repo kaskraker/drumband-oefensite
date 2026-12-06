@@ -364,3 +364,7 @@ svg .t.muted{font-weight:600;fill:var(--muted)}
 .alt{display:inline-flex;align-items:center;gap:8px;font-weight:600}
 .alt select{min-height:46px;padding:0 12px;border:2px solid var(--line);border-radius:4px;background:var(--paper);font:600 1rem var(--body);color:var(--ink)}
 .alt.on select{border-color:var(--red);background:var(--red);color:var(--bone)}
+
+.notice{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:32px;padding:16px 20px;background:var(--paper);border:2px solid var(--red);border-left-width:8px;border-radius:6px}
+.notice b{font-family:var(--display);text-transform:uppercase;color:var(--red);font-size:1.05rem}
+.notice a{font-weight:700;color:var(--red)}

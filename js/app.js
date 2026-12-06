@@ -29,7 +29,11 @@ function home(){
     return '<a class="tile '+cls+'" href="#'+p.id+'"><h3>'+esc(p.title)+'</h3></a>'}).join('')+'</div>'};
   var by = function(st){return DATA.pieces.filter(function(p){return p.status===st && inLevel(p)})};
   var now = by('actueel'), cls = by('classic'), arch = by('archief');
-  var h = '';
+  var h = '', today = new Date().toISOString().slice(0,10);
+  (DATA.meldingen||[]).forEach(function(m){
+    if((m.level && m.level!==level) || (m.tot && today>m.tot)) return;
+    h += '<aside class="notice"><b>'+esc(m.titel)+'</b><span>'+esc(m.tekst)+'</span>'+(m.piece?' <a href="#'+esc(m.piece)+'">Naar het stuk →</a>':'')+'</aside>';
+  });
   if(level==='starter') h += '<section class="block"><h2>Voor je begint</h2><div class="tiles"><a class="tile" href="#basics"><h3>De basics</h3></a></div></section>';
   if(now.length) h += '<section class="block"><h2>Nu aan de beurt</h2>'+tiles(now,'')+'</section>';
   if(cls.length) h += '<section class="block"><h2>Classics</h2>'+tiles(cls,'light')+'</section>';
