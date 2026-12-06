@@ -2,11 +2,9 @@ window.DATA = {
  "meldingen": [
   {
    "level": "starter",
-   "kicker": "Kerstconcert",
-   "datum": "20 dec",
-   "titel": "Dynamiet op het kerstconcert",
-   "tekst": "Op zondag 20 december spelen we Dynamiet. Oefen je partij elke dag een beetje, dan staan we er samen sterk.",
-   "knop": "Begin met oefenen",
+   "label": "Programma Kerstconcert 20 december:",
+   "tekst": "Dynamiet",
+   "knop": "klik hier",
    "tot": "2026-12-20",
    "piece": "dynamiet"
   }
@@ -495,7 +493,7 @@ window.DATA = {
    "id": "dynamiet",
    "beats": 4,
    "title": "Dynamiet",
-   "status": "actueel",
+   "status": "kerstconcert",
    "color": "burgundy",
    "parts": [
     {
@@ -515,7 +513,8 @@ window.DATA = {
    "bpm": [
     100
    ],
-   "score": "score/dynamiet.json"
+   "score": "score/dynamiet.json",
+   "tag": "Kerstconcert 20 dec"
   }
  ],
  "oefeningen": [

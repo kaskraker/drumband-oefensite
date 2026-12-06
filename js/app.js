@@ -25,22 +25,24 @@ function dlLink(file, label){
 }
 
 function home(){
-  var tiles = function(list, cls){return '<div class="tiles">'+list.map(function(p){
-    return '<a class="tile '+cls+'" href="#'+p.id+'"><h3>'+esc(p.title)+'</h3></a>'}).join('')+'</div>'};
+  var tiles = function(list, cls){return '<div class="pcards">'+list.map(function(p){
+    return '<a class="pcard '+cls+'" href="#'+p.id+'">'+(p.tag?'<span class="ptag">'+esc(p.tag)+'</span>':'')+
+      '<h3>'+esc(p.title)+'</h3><span class="pparts">'+p.parts.map(function(x){return '<i>'+esc(x.name)+'</i>'}).join('')+'</span><span class="parrow" aria-hidden="true">→</span></a>'}).join('')+'</div>'};
   var by = function(st){return DATA.pieces.filter(function(p){return p.status===st && inLevel(p)})};
-  var now = by('actueel'), cls = by('classic'), arch = by('archief');
+  var xmas = by('kerstconcert'), now = by('actueel'), cls = by('classic'), arch = by('archief');
   var h = '', today = new Date().toISOString().slice(0,10);
   (DATA.meldingen||[]).forEach(function(m){
     if((m.level && m.level!==level) || (m.tot && today>m.tot)) return;
-    h += '<aside class="notice">'+(m.datum?'<div class="notice-date">'+esc(m.datum)+'</div>':'')+'<div class="notice-body"><small>'+esc(m.kicker||'')+'</small><h2>'+esc(m.titel)+'</h2><p>'+esc(m.tekst)+'</p></div>'+(m.piece?'<a class="notice-btn" href="#'+esc(m.piece)+'">'+esc(m.knop||'Bekijk')+' →</a>':'')+'</aside>';
+    h += '<a class="notice" href="#'+esc(m.piece)+'"><span>'+esc(m.label)+' <b>'+esc(m.tekst)+'</b></span><u>'+esc(m.knop)+' →</u></a>';
   });
+  if(xmas.length) h += '<section class="block"><h2>Voor het kerstconcert</h2>'+tiles(xmas,'feature')+'</section>';
   if(now.length) h += '<section class="block"><h2>Nu aan de beurt</h2>'+tiles(now,'')+'</section>';
-  if(level==='starter') h += '<section class="block"><h2>Voor je begint</h2><div class="tiles"><a class="tile" href="#basics"><h3>De basics</h3></a></div></section>';
-  if(cls.length) h += '<section class="block"><h2>Classics</h2>'+tiles(cls,'light')+'</section>';
+  if(cls.length) h += '<section class="block"><h2>Classics</h2>'+tiles(cls,'')+'</section>';
   var groups = {}, order = [];
   DATA.oefeningen.filter(inLevel).forEach(function(d){ if(!groups[d.group]){groups[d.group]=[];order.push(d.group)} groups[d.group].push(d) });
   if(order.length){
     h += '<section class="block"><h2>Oefeningen</h2>';
+    if(level==='starter') h += '<p class="groupname">Voor je begint</p><ul class="list"><li><a class="open" style="display:block;text-decoration:none" href="#basics">De basics</a></li></ul>';
     order.forEach(function(g){
       h += '<p class="groupname">'+esc(g)+'</p><ul class="list">'+groups[g].map(function(d){
         return '<li><button type="button" class="open" data-go="oefeningen/'+stem(d.file)+'">'+esc(d.title)+'</button>'+dlLink(d.file,d.title)+'</li>'}).join('')+'</ul>';
