@@ -34,8 +34,8 @@ function home(){
     if((m.level && m.level!==level) || (m.tot && today>m.tot)) return;
     h += '<aside class="notice"><b>'+esc(m.titel)+'</b><span>'+esc(m.tekst)+'</span>'+(m.piece?' <a href="#'+esc(m.piece)+'">Naar het stuk →</a>':'')+'</aside>';
   });
-  if(level==='starter') h += '<section class="block"><h2>Voor je begint</h2><div class="tiles"><a class="tile" href="#basics"><h3>De basics</h3></a></div></section>';
   if(now.length) h += '<section class="block"><h2>Nu aan de beurt</h2>'+tiles(now,'')+'</section>';
+  if(level==='starter') h += '<section class="block"><h2>Voor je begint</h2><div class="tiles"><a class="tile" href="#basics"><h3>De basics</h3></a></div></section>';
   if(cls.length) h += '<section class="block"><h2>Classics</h2>'+tiles(cls,'light')+'</section>';
   var groups = {}, order = [];
   DATA.oefeningen.filter(inLevel).forEach(function(d){ if(!groups[d.group]){groups[d.group]=[];order.push(d.group)} groups[d.group].push(d) });
