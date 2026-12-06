@@ -32,7 +32,7 @@ function home(){
   var h = '', today = new Date().toISOString().slice(0,10);
   (DATA.meldingen||[]).forEach(function(m){
     if((m.level && m.level!==level) || (m.tot && today>m.tot)) return;
-    h += '<aside class="notice"><b>'+esc(m.titel)+'</b><span>'+esc(m.tekst)+'</span>'+(m.piece?' <a href="#'+esc(m.piece)+'">Naar het stuk →</a>':'')+'</aside>';
+    h += '<aside class="notice">'+(m.datum?'<div class="notice-date">'+esc(m.datum)+'</div>':'')+'<div class="notice-body"><small>'+esc(m.kicker||'')+'</small><h2>'+esc(m.titel)+'</h2><p>'+esc(m.tekst)+'</p></div>'+(m.piece?'<a class="notice-btn" href="#'+esc(m.piece)+'">'+esc(m.knop||'Bekijk')+' →</a>':'')+'</aside>';
   });
   if(now.length) h += '<section class="block"><h2>Nu aan de beurt</h2>'+tiles(now,'')+'</section>';
   if(level==='starter') h += '<section class="block"><h2>Voor je begint</h2><div class="tiles"><a class="tile" href="#basics"><h3>De basics</h3></a></div></section>';

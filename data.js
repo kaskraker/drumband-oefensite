@@ -2,8 +2,11 @@ window.DATA = {
  "meldingen": [
   {
    "level": "starter",
-   "titel": "Kerstconcert 20 december",
-   "tekst": "We spelen Dynamiet op het kerstconcert op 20 december. Oefen goed!",
+   "kicker": "Kerstconcert",
+   "datum": "20 dec",
+   "titel": "Dynamiet op het kerstconcert",
+   "tekst": "Op zondag 20 december spelen we Dynamiet. Oefen je partij elke dag een beetje, dan staan we er samen sterk.",
+   "knop": "Begin met oefenen",
    "tot": "2026-12-20",
    "piece": "dynamiet"
   }

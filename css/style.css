@@ -365,6 +365,11 @@ svg .t.muted{font-weight:600;fill:var(--muted)}
 .alt select{min-height:46px;padding:0 12px;border:2px solid var(--line);border-radius:4px;background:var(--paper);font:600 1rem var(--body);color:var(--ink)}
 .alt.on select{border-color:var(--red);background:var(--red);color:var(--bone)}
 
-.notice{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:32px;padding:16px 20px;background:var(--paper);border:2px solid var(--red);border-left-width:8px;border-radius:6px}
-.notice b{font-family:var(--display);text-transform:uppercase;color:var(--red);font-size:1.05rem}
-.notice a{font-weight:700;color:var(--red)}
+.notice{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-bottom:40px;padding:22px 26px;background:var(--red);color:var(--bone);border-radius:6px}
+.notice-date{flex:none;min-width:84px;padding:10px 12px;background:var(--bone);color:var(--red);border-radius:6px;text-align:center;font-family:var(--display);text-transform:uppercase;font-size:1.25rem;line-height:1.1}
+.notice-body{flex:1 1 280px}
+.notice-body small{display:block;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-size:.8rem}
+.notice-body h2{margin:2px 0 6px;font-family:var(--display);text-transform:uppercase;font-size:1.35rem;line-height:1.15}
+.notice-body p{margin:0}
+.notice-btn{flex:none;padding:12px 20px;background:var(--bone);color:var(--red);border-radius:999px;font-weight:700;text-decoration:none}
+.notice-btn:hover{background:#fff}
