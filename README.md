@@ -46,3 +46,10 @@ in elk tempo, met een markering die meeloopt op de PDF. Marsvaardig Junior en Dy
 3. In `data.js`: `"score": "score/<stuk>.json"` en per partij een `"voice"` (`snare`, `bas` of `tenor`).
 
 Het geluid (`audio/drums.wav`) komt uit de Versilian Community Sample Library (CC0), gebouwd met `tools/samples.py`.
+
+## Statistiek
+De site telt anoniem (willekeurig toestelnummer, geen namen) wat er gebeurt: openen, pagina's, stukken,
+afspelen, video's, metronoom en pdf-downloads, met de duur. Opslag in Supabase (tabel `oefen_events`).
+Instellen: voer `supabase/oefensite-statistiek.sql` uit in de Supabase SQL Editor, met je eigen code erin.
+Dashboard: `statistiek.html` (met die code); `statistiek.html?demo` toont voorbeelddata.
+Je eigen toestel niet meetellen: open de site één keer als drumband.kunst-veredelt.be/?notrack (terug meetellen: /?track).

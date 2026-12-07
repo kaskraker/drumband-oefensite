@@ -14,6 +14,32 @@ var MND = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','de
 var MAAND = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 var DAG = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
 
+/* ---------- anoniem tellen (Supabase, zie supabase/oefensite-statistiek.sql) ---------- */
+var SB = {url:'https://zgwpvryzfibbzrxyhfee.supabase.co', key:'sb_publishable_t702LIH3iFqfLKRoTGkNHA__DkBMgl_'};
+var IS_MOB = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+var IS_APP = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+if(/[?&]notrack/.test(location.search)) store.set('notrack','1');
+if(/[?&]track/.test(location.search) && !/[?&]notrack/.test(location.search)) store.set('notrack','');
+var NO_TRACK = /^(localhost|127\.|192\.168\.)/.test(location.hostname) || /[?&]notrack/.test(location.search) || store.get('notrack','')==='1';
+var lastEv = '', lastEvT = 0;
+function T(ev, o){
+  if(NO_TRACK) return;
+  try{
+    o = o || {};
+    var k = ev+'|'+(o.piece||'')+'|'+(o.part||'')+'|'+(o.page||''), now = Date.now();
+    if(k===lastEv && now-lastEvT < 2500 && !o.secs) return; lastEv = k; lastEvT = now;
+    var dv = store.get('device','');
+    if(!dv){ dv = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'd'+now+Math.random().toString(36).slice(2); store.set('device', dv); }
+    var body = {device:dv, ev:ev, page:o.page||null, piece:o.piece||null, part:o.part||null, lvl:level, n:o.n==null?null:Math.round(o.n), secs:o.secs==null?null:Math.min(14400,Math.round(o.secs)), mob:IS_MOB, app:IS_APP};
+    fetch(SB.url+'/rest/v1/oefen_events', {method:'POST', keepalive:true, headers:{apikey:SB.key, Authorization:'Bearer '+SB.key, 'Content-Type':'application/json', Prefer:'return=minimal'}, body:JSON.stringify(body)}).catch(function(){});
+  }catch(e){}
+}
+/* lopende tijden (afspelen, video, metronoom): bij stoppen of het verlaten van de pagina de duur doorsturen */
+var timers = {};
+function tStart(kind, o){ tStop(kind); timers[kind] = {t:Date.now(), o:o||{}}; T(kind+'_start', o) }
+function tStop(kind){ var x = timers[kind]; if(!x) return; delete timers[kind]; var s = (Date.now()-x.t)/1000; if(s>=2){ var o = {}; for(var k in x.o) o[k]=x.o[k]; o.secs = s; T(kind+'_stop', o) } }
+window.addEventListener('pagehide', function(){ Object.keys(timers).forEach(tStop) });
+
 var level = store.get('level','gevorderd'); if(level!=='starter' && level!=='gevorderd') level='gevorderd';
 var inLevel = function(x){return !x.levels || x.levels.indexOf(level)>-1};
 var forMe = function(e){return !e.voor || e.voor==='allen' || e.voor===level};
@@ -60,7 +86,7 @@ function pageNu(){
   if(soon.length) h += '<section class="block soon"><div class="bhead"><h2>Binnenkort</h2><a href="#agenda">Hele agenda</a></div><div class="card list">'+soon.map(eventRow).join('')+'</div></section>';
   var news = (DATA.nieuws||[]).filter(forMe).slice(0,2);
   if(news.length) h += '<section class="block newsb"><div class="bhead"><h2>Nieuws</h2><a href="#nieuws">Alle nieuws</a></div>'+news.map(newsCard).join('')+'</section>';
-  return h + '</div></div>';
+  return h + '</div></div><p class="soft privacy">De site telt anoniem welke stukken geoefend worden, zonder namen. Zo weten we wat helpt.</p>';
 }
 function pieceRow(p){
   var mp = myPart(p);
@@ -193,7 +219,7 @@ function videoSection(part){
 
 function draw(){
   unmount(inlineMount); inlineMount = null;
-  if(player){ player.destroy(); player = null; }
+  if(player){ player.destroy(); player = null; } tStop('speel'); tStop('video');
   if(mini.parentNode !== document.body) document.body.appendChild(mini);
   var c = current, met = c.tab==='metronoom' && !c.piece && !c.basics;
   $('#main').hidden = met; $('#mpanel').hidden = !met;
@@ -203,6 +229,9 @@ function draw(){
   var v = $('#vid');
   if(v){
     v.loop = video.loop;
+    v.addEventListener('play', function(){ tStart('video', {piece:c.piece.id, part:stem(c.part.file), n:video.bpm, page:video.letter}) });
+    v.addEventListener('pause', function(){ tStop('video') });
+    v.addEventListener('ended', function(){ if(!v.loop) tStop('video') });
     $('#loop').onchange = function(e){video.loop = e.target.checked; v.loop = video.loop};
     each('[data-bpm-v]', function(b){b.onclick=function(){
       var n = +b.dataset.bpmV, frac = v.duration ? v.currentTime / v.duration : 0, was = !v.paused;
@@ -213,7 +242,9 @@ function draw(){
     each('[data-letter]', function(b){b.onclick=function(){ video.letter=b.dataset.letter; var y = scrollY; draw(); scrollTo(0,y) }});
   }
   if(c.part && hasPlayer(c.piece, c.part)){
+    var pinfo = {piece:c.piece.id, part:stem(c.part.file)};
     player = new Player({id:c.piece.id, score:c.piece.score, voice:c.part.voice, partName:c.part.name, pdf:c.part.file, goal:c.piece.bpm, voices:c.piece.parts.map(function(x){return x.voice}), bar:$('#pl-bar'), set:$('#pl-set')});
+    (function(P){ var su = P.setUi; P.setUi = function(){ su.apply(P, arguments); if(P.running) tStart('speel', {piece:pinfo.piece, part:pinfo.part, n:P.bpm}); else tStop('speel'); } })(player);
     inlineMount = mountPdf($('#inline-pdf'), c.part.file, null, function(h){ if(player) player.page(h) });
   } else if(c.part) inlineMount = mountPdf($('#inline-pdf'), c.part.file, null);
   document.body.classList.toggle('wide', !!c.part);
@@ -282,10 +313,15 @@ function route(){
     current.view = view; current.tab = tab; current.sub = sub; current.piece = piece; current.part = part; current.basics = basics;
     if(!samePiece) video.letter = 'intro';
     draw(); if(!samePiece) window.scrollTo(0,0);
+    if(piece) T('view', {page:'stuk', piece:piece.id, part:part?stem(part.file):null}); else T('view', {page: basics ? 'basics' : (sub||tab)});
   }
-  if(doc) openViewer(doc.file, doc.title, doc.title); else closeViewer();
+  if(doc){ if(viewer.hidden) T('oefenblad', {page:'oefenen', part:second}); openViewer(doc.file, doc.title, doc.title); } else closeViewer();
 }
 window.addEventListener('hashchange', route);
+document.addEventListener('click', function(e){
+  var a = e.target.closest('a[download]'); if(!a) return;
+  T('pdf', {piece: current.piece ? current.piece.id : null, part: stem(a.getAttribute('href')||''), page: current.piece ? 'stuk' : 'oefenen'});
+});
 
 /* ---------- PDF tonen (pdf.js) ---------- */
 if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
@@ -416,13 +452,14 @@ function start(){
   M.running = true; M.beat = 0; M.count = 0; M.queue = []; M.next = M.ctx.currentTime + 0.08;
   M.timer = setInterval(scheduler, 25); scheduler(); M.raf = requestAnimationFrame(paint);
   setRunUi(true);
+  tStart('metro', {n:M.bpm, page: current.piece ? 'stuk' : current.basics ? 'basics' : current.tab, piece: current.piece ? current.piece.id : null});
   if(navigator.wakeLock && navigator.wakeLock.request){ navigator.wakeLock.request('screen').then(function(w){M.wake=w}).catch(function(){}) }
 }
 function stop(){
   if(!M.running) return;
   M.running=false; clearInterval(M.timer); cancelAnimationFrame(M.raf); M.queue=[];
   DOTS.forEach(function(s){ Array.prototype.forEach.call($(s).children, function(d){d.className=''}) });
-  setRunUi(false);
+  setRunUi(false); tStop('metro');
   if(M.wake){try{M.wake.release()}catch(e){} M.wake=null}
 }
 function toggle(){ M.running ? stop() : start() }
@@ -509,6 +546,7 @@ function checkVersion(){
 }
 document.addEventListener('visibilitychange', function(){ if(!document.hidden) checkVersion() });
 
+T('open', {page:(location.hash.slice(1).split('/')[0]||'nu').slice(0,32)});
 buildDots(); setBpm(M.bpm); route(); checkVersion();
 if(document.fonts) document.fonts.ready.then(syncTabs);
 window.addEventListener('resize', syncTabs);

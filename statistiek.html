@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Statistiek · Oefensite Drumband</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F4F1EB">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+<style>
+body{padding-bottom:40px}
+.st{max-width:1180px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-left)) 40px}
+.st-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:22px 2px 18px}
+.st-top h1{font-family:var(--display);text-transform:uppercase;letter-spacing:-.045em;font-size:clamp(1.5rem,5vw,2.3rem)}
+.st-top small{display:block;color:var(--zacht);font-weight:600;margin-top:4px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:20;padding:10px 0;background:rgba(244,241,235,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.seg2{display:inline-flex;padding:4px;border-radius:99px;background:rgba(39,39,39,.06);box-shadow:var(--edge)}
+.seg2 button{border:0;background:none;padding:8px 14px;border-radius:99px;font-weight:600;font-size:.92rem;color:var(--zacht)}
+.seg2 button[aria-pressed=true]{background:var(--dark);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,44%),1fr));gap:12px;margin:8px 0 12px}
+.kpi{margin:0;padding:18px 20px}
+.kpi small{display:block;color:var(--zacht);font-weight:600;font-size:.9rem}
+.kpi b{display:block;font-size:clamp(1.7rem,6vw,2.4rem);letter-spacing:-.03em;color:var(--donker);line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi b i{font-style:normal;font-size:1.1rem;color:var(--zacht);font-weight:600;margin-left:3px}
+.kpi span{display:block;font-size:.85rem;font-weight:600;color:var(--zacht);margin-top:2px}
+.kpi span.up{color:#1a7f3c}.kpi span.down{color:var(--rood)}
+.g2{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:900px){.g2{grid-template-columns:1fr 1fr}}
+.panel{margin:0;padding:18px 20px}
+.panel h2{font-size:1.15rem;margin-bottom:2px}
+.panel>p.sub{color:var(--zacht);font-size:.9rem;margin-bottom:14px}
+.wide{grid-column:1/-1}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ax{font:600 11px var(--body);fill:var(--zacht)}
+.grid line{stroke:rgba(39,39,39,.08)}
+.hb{display:grid;gap:8px}
+.hb-row{display:grid;grid-template-columns:minmax(90px,34%) 1fr auto;align-items:center;gap:10px;padding:4px 6px;margin:0 -6px;border-radius:10px;border:0;background:none;text-align:left;font:inherit;color:inherit}
+button.hb-row{cursor:pointer}
+button.hb-row:hover{background:rgba(39,39,39,.04)}
+.hb-row[aria-pressed=true]{background:rgba(186,12,47,.07)}
+.hb-l{font-weight:600;color:var(--donker);font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb-t{height:14px;border-radius:0 4px 4px 0;background:var(--kaart);position:relative;overflow:hidden}
+.hb-t i{position:absolute;left:0;top:0;bottom:0;background:var(--rood);border-radius:0 4px 4px 0}
+.hb-v{font-size:.88rem;font-weight:600;color:var(--tekst);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hb-v small{color:var(--zacht);font-weight:500}
+.split{margin-top:4px}
+.split+.split{margin-top:16px}
+.split h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--zacht);margin-bottom:8px}
+.sbar{display:flex;height:30px;gap:2px;border-radius:8px;overflow:hidden}
+.sbar i{display:block;min-width:2px}
+.slab{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:.9rem;font-weight:600}
+.slab span{display:inline-flex;align-items:center;gap:6px}
+.slab span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.slab b{font-variant-numeric:tabular-nums}
+.heat{display:grid;grid-template-columns:28px repeat(24,1fr);gap:2px;font:600 10px var(--body);color:var(--zacht)}
+.heat i{height:20px;border-radius:3px;background:var(--kaart)}
+.heat em{font-style:normal;text-align:center}
+.heat .rl{display:flex;align-items:center}
+.legend-seq{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:.8rem;color:var(--zacht);font-weight:600}
+.legend-seq i{width:18px;height:10px;border-radius:2px}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:flex;gap:12px;padding:9px 0;font-size:.93rem;align-items:baseline}
+.feed li+li{box-shadow:inset 0 1px 0 rgba(39,39,39,.07)}
+.feed time{flex:none;width:92px;color:var(--zacht);font-weight:600;font-size:.85rem;font-variant-numeric:tabular-nums}
+.feed b{color:var(--donker)}
+.tip{position:fixed;z-index:90;pointer-events:none;background:var(--dark);color:#fff;border-radius:10px;padding:8px 11px;font-size:.85rem;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .12s;max-width:240px}
+.tip b{display:block}
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+.tbl th,.tbl td{text-align:left;padding:5px 6px;border-bottom:1px solid rgba(39,39,39,.07)}
+.tbl td:not(:first-child),.tbl th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+details.tv summary{cursor:pointer;color:var(--zacht);font-weight:600;font-size:.85rem;margin-top:10px}
+.empty{padding:16px 0;color:var(--zacht)}
+.login{max-width:440px;margin:40px auto}
+.login p{margin-bottom:12px}
+.login input{width:100%;border:0;border-radius:14px;padding:13px 15px;background:#fff;box-shadow:inset 0 0 0 1px var(--lijn);font-size:1rem}
+.login label{display:flex;align-items:center;gap:8px;margin:12px 0;font-weight:600;font-size:.95rem}
+.login .err{color:var(--rood);font-weight:600;margin-top:10px;min-height:1.2em}
+.btn{border:0}
+.demo{background:#fff4d6;border-radius:14px;padding:10px 14px;font-weight:600;margin-bottom:10px;box-shadow:inset 0 0 0 1px #f0d48a}
+.lnk{border:0;background:none;color:var(--rood);font-weight:600;padding:0}
+</style>
+</head>
+<body>
+<main class="st" id="app"></main>
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="data.js"></script>
+<script>
+(function(){
+'use strict';
+var SB = {url:'https://zgwpvryzfibbzrxyhfee.supabase.co', key:'sb_publishable_t702LIH3iFqfLKRoTGkNHA__DkBMgl_'};
+var RED = '#BA0C2F', BLUE = '#1B6FB0';
+var SEQ = ['#EFEAE1','#F2C9CF','#E28C99','#CC4A60','#BA0C2F','#7E0820'];
+var $ = function(s){return document.querySelector(s)};
+var esc = function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var DEMO = /[?&]demo/.test(location.search);
+var PIECES = {}, PARTS = {};
+(window.DATA && window.DATA.pieces || []).forEach(function(p){ PIECES[p.id] = p.title; p.parts.forEach(function(x){ PARTS[p.id+'/'+x.file.split('/').pop().replace(/\.[^.]+$/,'')] = x.name }) });
+var PAGE = {nu:'Nu', oefenen:'Oefenen', agenda:'Agenda', nieuws:'Nieuws', metronoom:'Metronoom', basics:'De basics', stuk:'Stukken'};
+var DAG = ['zo','ma','di','wo','do','vr','za'], DAGL = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+var MND = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+var state = {range:30, lvl:'all', piece:null};
+var ROWS = [];
+
+function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v) }catch(e){} }
+function fmtMin(s){ var m = Math.round(s/60); if(m<60) return m+'<i>min</i>'; var h = Math.floor(m/60); return h+'<i>u</i> '+(m%60)+'<i>min</i>' }
+function fmtMinTxt(s){ var m = Math.round(s/60); return m<60 ? m+' min' : Math.floor(m/60)+' u '+(m%60)+' min' }
+function dkey(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2) }
+function ago(t){ var s = Date.now()/1000 - t; if(s<90) return 'net nu'; if(s<3600) return Math.round(s/60)+' min geleden'; if(s<86400) return Math.round(s/3600)+' u geleden'; var d = new Date(t*1000); return DAG[d.getDay()]+' '+d.getDate()+' '+MND[d.getMonth()] }
+
+/* ---------- inloggen ---------- */
+function loginView(err){
+  $('#app').innerHTML = '<div class="st-top"><div><h1>Statistiek</h1><small>Oefensite drumband</small></div></div>'+
+    '<div class="card login"><p>Vul de geheime code in die je in Supabase koos.</p><input id="code" type="password" autocomplete="current-password" placeholder="Code" enterkeyhint="go">'+
+    '<label><input type="checkbox" id="rem" checked style="width:auto"> Onthouden op dit toestel</label><button class="btn" id="go">Openen</button><div class="err">'+esc(err||'')+'</div>'+
+    '<p class="soft" style="margin-top:14px">Eerst eens kijken? <a class="lnk" href="?demo">Bekijk met voorbeelddata</a></p></div>';
+  var go = function(){ var c = $('#code').value.trim(); if(!c) return; load(c, $('#rem').checked) };
+  $('#go').onclick = go; $('#code').onkeydown = function(e){ if(e.key==='Enter') go() }; $('#code').focus();
+}
+function load(code, remember){
+  $('#app').innerHTML = '<p class="empty">Cijfers ophalen…</p>';
+  fetch(SB.url+'/rest/v1/rpc/oefen_stats', {method:'POST', headers:{apikey:SB.key, Authorization:'Bearer '+SB.key, 'Content-Type':'application/json'}, body:JSON.stringify({code:code, dagen:400})})
+    .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw j; return j }) })
+    .then(function(rows){ if(remember) store('oefstat', code); ROWS = rows; render() })
+    .catch(function(e){ store('oefstat', null); loginView(e && e.message==='geen toegang' ? 'Die code klopt niet.' : e && /oefen_stats/.test(e.message||'') ? 'De statistiek is nog niet ingesteld in Supabase.' : 'Kon de cijfers niet ophalen.') });
+}
+
+/* ---------- voorbeelddata ---------- */
+function demoRows(){
+  var out = [], now = Date.now()/1000, rnd = mulberry(7), devs = [];
+  for(var i=0;i<34;i++) devs.push({id:'d'+i, lvl: i<14 ? 'starter' : 'gevorderd', mob: rnd()<.72, app: rnd()<.25});
+  var pieces = {starter:[['dynamiet','snare-drum',.55],['dynamiet','bas-drum',.25],['marsvaardig-junior','snare-drum',.2]], gevorderd:[['samba-queen','snaredrum',.3],['samba-queen','bassdrum',.15],['samba-queen','fielddrum',.15],['jungle-express','snare-drum',.2],['marsvaardig-junior','tenor',.2]]};
+  for(var d=60; d>=0; d--){
+    var day = now - d*86400, boost = d<14 ? 1.8 : 1;
+    devs.forEach(function(v){
+      if(rnd() > .16*boost) return;
+      var h = [17,18,19,20,21,14,10][Math.floor(rnd()*7)], t = Math.floor(day - (day%86400) + h*3600 + rnd()*3000 - 3600);
+      if(t > now) return;
+      var r = [t, v.id, 'open', 'nu', null, null, v.lvl, null, null, v.mob, v.app]; out.push(r);
+      var list = pieces[v.lvl], x = rnd(), acc = 0, pk = list[0];
+      for(var k=0;k<list.length;k++){ acc += list[k][2]; if(x<acc){ pk = list[k]; break } }
+      out.push([t+20, v.id, 'view', 'stuk', pk[0], pk[1], v.lvl, null, null, v.mob, v.app]);
+      if(pk[0]==='samba-queen'){ var b = [65,110,49,83][Math.floor(rnd()*4)]; out.push([t+60, v.id, 'video_stop', 'A', pk[0], pk[1], v.lvl, b, Math.round(120+rnd()*700), v.mob, v.app]); }
+      else if(pk[0]==='jungle-express'){ out.push([t+40, v.id, 'pdf', 'stuk', pk[0], pk[1], v.lvl, null, null, v.mob, v.app]); out.push([t+60, v.id, 'metro_stop', 'stuk', pk[0], null, v.lvl, 100+Math.floor(rnd()*3)*4, Math.round(90+rnd()*500), v.mob, v.app]); }
+      else { var bb = [70,80,90,100,100,110][Math.floor(rnd()*6)]; out.push([t+40, v.id, 'speel_start', null, pk[0], pk[1], v.lvl, bb, null, v.mob, v.app]); out.push([t+60, v.id, 'speel_stop', null, pk[0], pk[1], v.lvl, bb, Math.round(60+rnd()*900), v.mob, v.app]); }
+      if(rnd()<.3) out.push([t+90, v.id, 'view', ['agenda','nieuws','metronoom','oefenen'][Math.floor(rnd()*4)], null, null, v.lvl, null, null, v.mob, v.app]);
+      if(v.lvl==='starter' && rnd()<.15) out.push([t+120, v.id, 'view', 'basics', null, null, v.lvl, null, null, v.mob, v.app]);
+    });
+  }
+  return out.sort(function(a,b){return a[0]-b[0]});
+}
+function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296 } }
+
+/* ---------- berekenen ---------- */
+function rowsIn(from, to){ return ROWS.filter(function(r){ return r[0]>=from && r[0]<to && (state.lvl==='all' || r[6]===state.lvl) }) }
+var PRACTICE = {speel_stop:'Meespelen met de speler', video_stop:'Oefenvideo', metro_stop:'Metronoom'};
+function summary(rows){
+  var dev = {}, secs = 0, plays = 0;
+  rows.forEach(function(r){ dev[r[1]] = 1; if(PRACTICE[r[2]]) secs += r[8]||0; if(r[2]==='speel_start' || r[2]==='video_start' || (r[2]==='video_stop' && DEMO)) plays++ });
+  var n = Object.keys(dev).length;
+  return {dev:n, secs:secs, plays:plays, per: n ? secs/n : 0};
+}
+function delta(a, b, fmt){
+  if(!b) return '<span>&nbsp;</span>';
+  var d = Math.round((a-b)/b*100);
+  return '<span class="'+(d>0?'up':d<0?'down':'')+'">'+(d>0?'▲ +':d<0?'▼ ':'')+d+'% t.o.v. de '+(state.range)+' dagen ervoor</span>';
+}
+
+/* ---------- tekenen ---------- */
+function render(){
+  var now = Date.now()/1000, from = now - state.range*86400, prev = from - state.range*86400;
+  var cur = rowsIn(from, now+60), old = rowsIn(prev, from), S = summary(cur), P = summary(old);
+  var h = (DEMO ? '<div class="demo">Voorbeelddata: zo ziet het eruit zodra er echte cijfers binnenkomen.</div>' : '')+
+    '<div class="st-top"><div><h1>Statistiek</h1><small>Oefensite drumband · anoniem, per toestel</small></div>'+
+    (DEMO ? '<a class="lnk" href="statistiek.html">Inloggen</a>' : '<button class="lnk" id="out">Afmelden</button>')+'</div>'+
+    '<div class="filters"><div class="seg2" role="group" aria-label="Periode">'+[[7,'7 dagen'],[30,'30 dagen'],[90,'90 dagen']].map(function(x){
+      return '<button data-range="'+x[0]+'" aria-pressed="'+(state.range===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'+
+    '<div class="seg2" role="group" aria-label="Groep">'+[['all','Iedereen'],['starter','Starters'],['gevorderd','Gevorderden']].map(function(x){
+      return '<button data-lvl="'+x[0]+'" aria-pressed="'+(state.lvl===x[0])+'">'+x[1]+'</button>'}).join('')+'</div></div>';
+  if(!cur.length){ $('#app').innerHTML = h + '<div class="card panel"><p class="empty">Nog geen gegevens in deze periode. Zodra leden de site openen, verschijnen hier de cijfers.</p></div>'; wire(); return; }
+  h += '<div class="kpis">'+
+    kpi('Actieve toestellen', S.dev, delta(S.dev, P.dev))+
+    kpi('Totale oefentijd', fmtMin(S.secs), delta(S.secs, P.secs))+
+    kpi('Gem. oefentijd per toestel', fmtMin(S.per), delta(S.per, P.per))+
+    kpi('Keer gestart', S.plays, '<span>speler en video\'s</span>')+'</div>';
+  h += '<div class="g2">'+
+    panel('Elke dag', 'Aantal toestellen dat de site opende', daily(cur, from, now), 'wide')+
+    panel('Wat wordt geoefend', 'Oefentijd per stuk. Tik een stuk aan voor de instrumenten.', pieces(cur))+
+    panel(state.piece ? 'Instrumenten · '+esc(PIECES[state.piece]||state.piece) : 'Instrumenten', 'Oefentijd per instrument', parts(cur))+
+    panel('Hoe wordt er geoefend', 'Oefentijd per manier', ways(cur))+
+    panel('Gekozen tempo\'s', state.piece ? 'Bij '+esc(PIECES[state.piece]||state.piece)+', in bpm' : 'Alle stukken, in bpm', tempos(cur))+
+    panel('Wanneer', 'Activiteit per dag van de week en uur', heat(cur), 'wide')+
+    panel('Wie', 'Verdeling van de actieve toestellen', who(cur))+
+    panel('Pagina\'s', 'Hoeveel toestellen elke pagina openden', pages(cur))+
+    panel('Laatste activiteit', 'Wat er het laatst gebeurde', feed(cur), 'wide')+
+  '</div>';
+  $('#app').innerHTML = h; wire();
+}
+function kpi(l, v, d){ return '<div class="card kpi"><small>'+l+'</small><b>'+v+'</b>'+d+'</div>' }
+function panel(t, sub, body, cls){ return '<section class="card panel'+(cls?' '+cls:'')+'"><h2>'+t+'</h2><p class="sub">'+sub+'</p>'+body+'</section>' }
+function hbars(items, opt){
+  opt = opt||{};
+  if(!items.length) return '<p class="empty">Nog niets in deze periode.</p>';
+  var max = Math.max.apply(null, items.map(function(x){return x.v})) || 1;
+  return '<div class="hb">'+items.map(function(x){
+    var tag = opt.click ? 'button type="button" data-piece="'+esc(x.k)+'" aria-pressed="'+(state.piece===x.k)+'"' : 'div';
+    return '<'+tag+' class="hb-row" data-tip="'+esc('<b>'+x.l+'</b>'+x.tip)+'"><span class="hb-l">'+esc(x.l)+'</span><span class="hb-t"><i style="width:'+Math.max(1.5, x.v/max*100)+'%"></i></span><span class="hb-v">'+x.lab+'</span></'+(opt.click?'button':'div')+'>'}).join('')+'</div>';
+}
+function group(rows, keyFn){
+  var m = {};
+  rows.forEach(function(r){ var k = keyFn(r); if(k==null) return; var x = m[k] || (m[k] = {secs:0, dev:{}, n:0}); x.secs += PRACTICE[r[2]] ? (r[8]||0) : 0; x.dev[r[1]] = 1; x.n++ });
+  return Object.keys(m).map(function(k){ var x = m[k]; return {k:k, secs:x.secs, dev:Object.keys(x.dev).length, n:x.n} });
+}
+function pieces(rows){
+  var g = group(rows.filter(function(r){return r[4]}), function(r){return r[4]}).sort(function(a,b){return b.secs-a.secs || b.dev-a.dev});
+  if(state.piece && !g.some(function(x){return x.k===state.piece})) state.piece = null;
+  if(!state.piece && g.length) state.piece = g[0].k;
+  return hbars(g.map(function(x){ return {k:x.k, l:PIECES[x.k]||x.k, v:x.secs||x.dev*0.001, lab:fmtMinTxt(x.secs)+' <small>· '+x.dev+' toest.</small>', tip:fmtMinTxt(x.secs)+' geoefend<br>'+x.dev+' toestellen'} }), {click:true});
+}
+function parts(rows){
+  var g = group(rows.filter(function(r){return r[4]===state.piece && r[5]}), function(r){return r[5]}).sort(function(a,b){return b.secs-a.secs || b.dev-a.dev});
+  return hbars(g.map(function(x){ var nm = PARTS[state.piece+'/'+x.k] || x.k; return {l:nm, v:x.secs||x.dev*0.001, lab:fmtMinTxt(x.secs)+' <small>· '+x.dev+' toest.</small>', tip:fmtMinTxt(x.secs)+' geoefend<br>'+x.dev+' toestellen'} }));
+}
+function ways(rows){
+  var g = group(rows.filter(function(r){return PRACTICE[r[2]]}), function(r){return r[2]}).sort(function(a,b){return b.secs-a.secs});
+  var pdf = rows.filter(function(r){return r[2]==='pdf'}).length;
+  return hbars(g.map(function(x){ return {l:PRACTICE[x.k], v:x.secs, lab:fmtMinTxt(x.secs)+' <small>· '+x.dev+' toest.</small>', tip:fmtMinTxt(x.secs)+'<br>'+x.n+' keer, '+x.dev+' toestellen'} }))+
+    '<p class="soft" style="margin-top:12px">'+pdf+' keer een pdf gedownload.</p>';
+}
+function tempos(rows){
+  var src = rows.filter(function(r){ return (r[2]==='speel_stop'||r[2]==='video_stop') && r[7] && (!state.piece || r[4]===state.piece) });
+  if(!src.length) return '<p class="empty">Nog niet afgespeeld in deze periode.</p>';
+  var m = {}; src.forEach(function(r){ var b = r[7]; m[b] = (m[b]||0) + (r[8]||0) });
+  var keys = Object.keys(m).map(Number).sort(function(a,b){return a-b});
+  var goal = (window.DATA && (window.DATA.pieces.filter(function(p){return p.id===state.piece})[0]||{}).bpm) || [];
+  return hbars(keys.map(function(b){ var g = goal.indexOf(b)>-1; return {l:b+' bpm'+(g?' · doel':''), v:m[b], lab:fmtMinTxt(m[b]), tip:fmtMinTxt(m[b])+' op dit tempo'} }));
+}
+function daily(rows, from, now){
+  var days = [], d = new Date(from*1000); d.setHours(0,0,0,0);
+  var end = new Date(now*1000); end.setHours(0,0,0,0);
+  while(d <= end){ days.push({k:dkey(d), d:new Date(d), dev:{}, secs:0}); d.setDate(d.getDate()+1) }
+  var idx = {}; days.forEach(function(x,i){ idx[x.k] = i });
+  rows.forEach(function(r){ var i = idx[dkey(new Date(r[0]*1000))]; if(i==null) return; days[i].dev[r[1]] = 1; if(PRACTICE[r[2]]) days[i].secs += r[8]||0 });
+  days.forEach(function(x){ x.n = Object.keys(x.dev).length });
+  var W = Math.round(Math.min(1000, Math.max(320, ($('#app').clientWidth||1000) - 44))), H = W<600 ? 200 : 220, pl = 28, pb = 24, pt = 8, max = Math.max(4, Math.max.apply(null, days.map(function(x){return x.n})));
+  var step = niceStep(max), top = Math.ceil(max/step)*step, bw = (W-pl)/days.length, gap = Math.min(6, bw*.25);
+  var y = function(v){ return pt + (H-pt-pb) * (1 - v/top) };
+  var s = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Toestellen per dag"><g class="grid">';
+  for(var v=0; v<=top; v+=step) s += '<line x1="'+pl+'" x2="'+W+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="ax" x="'+(pl-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>';
+  s += '</g>';
+  var every = Math.ceil(days.length/(W<600?5:10));
+  days.forEach(function(x,i){
+    var x0 = pl + i*bw + gap/2, w = bw-gap, yy = y(x.n), hh = (H-pb) - yy;
+    var tip = '<b>'+DAGL[x.d.getDay()]+' '+x.d.getDate()+' '+MND[x.d.getMonth()]+'</b>'+x.n+' toestellen<br>'+fmtMinTxt(x.secs)+' geoefend';
+    if(x.n) s += '<path d="'+barPath(x0, yy, w, hh)+'" fill="'+RED+'"/>';
+    s += '<rect x="'+(pl+i*bw)+'" y="'+pt+'" width="'+bw+'" height="'+(H-pt-pb)+'" fill="transparent" data-tip="'+esc(tip)+'"/>';
+    if(i%every===0) s += '<text class="ax" x="'+(x0+w/2)+'" y="'+(H-6)+'" text-anchor="middle">'+x.d.getDate()+' '+MND[x.d.getMonth()]+'</text>';
+  });
+  s += '</svg>';
+  var tbl = '<details class="tv"><summary>Toon als tabel</summary><table class="tbl"><tr><th>Dag</th><th>Toestellen</th><th>Oefentijd</th></tr>'+
+    days.slice().reverse().map(function(x){ return '<tr><td>'+DAG[x.d.getDay()]+' '+x.d.getDate()+' '+MND[x.d.getMonth()]+'</td><td>'+x.n+'</td><td>'+fmtMinTxt(x.secs)+'</td></tr>' }).join('')+'</table></details>';
+  return '<div class="chart">'+s+'</div>'+tbl;
+}
+function niceStep(max){ var r = max/4, p = Math.pow(10, Math.floor(Math.log10(r))), n = r/p; return (n<=1?1:n<=2?2:n<=5?5:10)*p }
+function barPath(x, y, w, h){ var r = Math.min(4, w/2, h); return 'M'+x+','+(y+h)+'V'+(y+r)+'Q'+x+','+y+' '+(x+r)+','+y+'H'+(x+w-r)+'Q'+(x+w)+','+y+' '+(x+w)+','+(y+r)+'V'+(y+h)+'Z' }
+function heat(rows){
+  var m = {}, max = 0, order = [1,2,3,4,5,6,0];
+  rows.forEach(function(r){ if(r[2]!=='open' && r[2]!=='view') return; var d = new Date(r[0]*1000), k = d.getDay()+'-'+d.getHours(); var x = m[k] || (m[k] = {}); x[r[1]] = 1 });
+  Object.keys(m).forEach(function(k){ m[k] = Object.keys(m[k]).length; max = Math.max(max, m[k]) });
+  var lvl = function(v){ return v ? Math.min(5, 1+Math.floor((v/max)*4.999)) : 0 };
+  var h = '<div class="heat"><span></span>';
+  for(var u=0; u<24; u++) h += '<em>'+(u%3===0?u:'')+'</em>';
+  order.forEach(function(d){ h += '<span class="rl">'+DAG[d]+'</span>'; for(var u=0; u<24; u++){ var v = m[d+'-'+u]||0; h += '<i style="background:'+SEQ[lvl(v)]+'" data-tip="'+esc('<b>'+DAGL[d]+' '+u+'u – '+(u+1)+'u</b>'+v+' toestellen')+'"></i>' } });
+  h += '</div><div class="legend-seq">minder'+SEQ.slice(1).map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'meer</div>';
+  return h;
+}
+function who(rows){
+  var last = {}; rows.forEach(function(r){ last[r[1]] = r });
+  var all = Object.keys(last).map(function(k){return last[k]});
+  var cnt = function(f){ return all.filter(f).length };
+  var split = function(title, a, b){
+    var t = a[1]+b[1] || 1;
+    return '<div class="split"><h3>'+title+'</h3><div class="sbar">'+
+      (a[1]?'<i style="flex:'+a[1]+';background:'+RED+'" data-tip="'+esc('<b>'+a[0]+'</b>'+a[1]+' toestellen')+'"></i>':'')+
+      (b[1]?'<i style="flex:'+b[1]+';background:'+BLUE+'" data-tip="'+esc('<b>'+b[0]+'</b>'+b[1]+' toestellen')+'"></i>':'')+
+      '</div><div class="slab"><span style="--c:'+RED+'">'+a[0]+' <b>'+a[1]+'</b> ('+Math.round(a[1]/t*100)+'%)</span><span style="--c:'+BLUE+'">'+b[0]+' <b>'+b[1]+'</b> ('+Math.round(b[1]/t*100)+'%)</span></div></div>';
+  };
+  return split('Groep', ['Starters', cnt(function(r){return r[6]==='starter'})], ['Gevorderden', cnt(function(r){return r[6]==='gevorderd'})])+
+    split('Toestel', ['Gsm of tablet', cnt(function(r){return r[9]})], ['Computer', cnt(function(r){return !r[9]})])+
+    split('Als app op het beginscherm', ['Ja', cnt(function(r){return r[10]})], ['Nee, in de browser', cnt(function(r){return !r[10]})]);
+}
+function pages(rows){
+  var g = group(rows.filter(function(r){return r[2]==='view' && r[3]}), function(r){return r[3]}).sort(function(a,b){return b.dev-a.dev});
+  return hbars(g.map(function(x){ return {l:PAGE[x.k]||x.k, v:x.dev, lab:x.dev+' <small>toest. · '+x.n+'×</small>', tip:x.dev+' toestellen, '+x.n+' keer bekeken'} }));
+}
+function feed(rows){
+  var nice = function(r){
+    var pc = r[4] ? (PIECES[r[4]]||r[4]) + (r[5] ? ' · '+(PARTS[r[4]+'/'+r[5]]||r[5]) : '') : '';
+    var who = r[6]==='starter' ? 'Een starter' : r[6]==='gevorderd' ? 'Een gevorderde' : 'Iemand';
+    switch(r[2]){
+      case 'speel_stop': return who+' speelde <b>'+esc(pc)+'</b> mee op '+r[7]+' bpm ('+fmtMinTxt(r[8])+')';
+      case 'video_stop': return who+' keek de oefenvideo <b>'+esc(pc)+'</b> op '+r[7]+' bpm ('+fmtMinTxt(r[8])+')';
+      case 'metro_stop': return who+' gebruikte de metronoom op '+r[7]+' bpm ('+fmtMinTxt(r[8])+')';
+      case 'pdf': return who+' downloadde een pdf'+(pc?' van <b>'+esc(pc)+'</b>':'');
+      case 'oefenblad': return who+' opende een oefenblad';
+      default: return null;
+    }
+  };
+  var items = [];
+  for(var i=rows.length-1; i>=0 && items.length<12; i--){ var t = nice(rows[i]); if(t) items.push('<li><time>'+ago(rows[i][0])+'</time><span>'+t+'</span></li>') }
+  return items.length ? '<ul class="feed">'+items.join('')+'</ul>' : '<p class="empty">Nog geen oefenactiviteit.</p>';
+}
+
+/* ---------- bediening en tooltip ---------- */
+function wire(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-range]'), function(b){ b.onclick = function(){ state.range = +b.dataset.range; render() } });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lvl]'), function(b){ b.onclick = function(){ state.lvl = b.dataset.lvl; state.piece = null; render() } });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-piece]'), function(b){ b.onclick = function(){ state.piece = b.dataset.piece; var y = scrollY; render(); scrollTo(0,y) } });
+  var o = $('#out'); if(o) o.onclick = function(){ store('oefstat', null); loginView() };
+}
+var tip = $('#tip');
+document.addEventListener('pointermove', function(e){
+  var t = e.target.closest && e.target.closest('[data-tip]');
+  if(!t){ tip.style.opacity = 0; return }
+  tip.innerHTML = t.getAttribute('data-tip'); tip.style.opacity = 1;
+  var w = tip.offsetWidth, hh = tip.offsetHeight, x = e.clientX + 14, y = e.clientY - hh - 12;
+  if(x + w > innerWidth - 8) x = e.clientX - w - 14; if(y < 8) y = e.clientY + 16;
+  tip.style.left = x+'px'; tip.style.top = y+'px';
+});
+document.addEventListener('pointerleave', function(){ tip.style.opacity = 0 });
+
+window.addEventListener('resize', function(){ clearTimeout(window._rz); window._rz = setTimeout(function(){ if(ROWS.length) render() }, 200) });
+if(DEMO){ ROWS = demoRows(); render() }
+else { var c = store('oefstat'); if(c) load(c, true); else loginView() }
+})();
+</script>
+</body>
+</html>
