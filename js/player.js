@@ -88,7 +88,7 @@ Player.prototype.render = function(){
     '<div class="pl-opts">'+
       '<span class="pl-lbl">Je hoort</span>'+
       '<button type="button" class="pl-tog" data-pl="mine" aria-pressed="'+P.mine+'">'+cap(NAMES[P.voice])+'</button>'+
-      '<button type="button" class="pl-tog" data-pl="all" aria-pressed="'+P.all+'">'+(others.length>2 ? 'De anderen' : cap(others.join(' en ')))+'</button>'+
+      '<button type="button" class="pl-tog" data-pl="all" aria-pressed="'+P.all+'">'+(others.length>2 ? 'Andere instrumenten' : cap(others.join(' en ')))+'</button>'+
       '<button type="button" class="pl-tog" data-pl="click" aria-pressed="'+P.click+'">Metronoom</button>'+
       '<span class="pl-sep" aria-hidden="true"></span>'+
       '<button type="button" class="pl-tog" data-pl="loop" aria-pressed="false">Lijn herhalen</button>'+
@@ -242,7 +242,8 @@ Player.prototype.tick = function(t, accent){
 };
 Player.prototype.note = function(voice, n, t, mine){
   var v = n[1], rr = (this.rr = (this.rr + 1) % 2), name;
-  var vol = (.45 + .55 * v) * (mine ? 1 : .85);       // de lagen zelf dragen al de natuurlijke dynamiek
+  // ruimer bereik, zodat p, ff, crescendo's en accenten echt hoorbaar zijn
+  var vol = (.1 + .9 * Math.pow(v, 1.4)) * (n[3] ? 1.3 : 1) * (mine ? 1 : .85);
   t += (Math.random() - .5) * .006;                     // klein beetje menselijk
   vol *= .94 + Math.random() * .12;
   if(voice === 'snare'){
