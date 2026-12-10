@@ -470,35 +470,43 @@ window.DATA = {
    "parts": [
     {
      "name": "Bassdrum",
-     "file": "files/jungle-express/bassdrum.pdf"
+     "file": "files/jungle-express/bassdrum.pdf",
+     "voice": "bas"
     },
     {
      "name": "Bekken",
-     "file": "files/jungle-express/bekken.pdf"
+     "file": "files/jungle-express/bekken.pdf",
+     "voice": "bekken"
     },
     {
      "name": "Bongo's",
-     "file": "files/jungle-express/bongo-s.pdf"
+     "file": "files/jungle-express/bongo-s.pdf",
+     "voice": "bongo"
     },
     {
      "name": "Doffe drum",
-     "file": "files/jungle-express/doffe-drum.pdf"
+     "file": "files/jungle-express/doffe-drum.pdf",
+     "voice": "doffe"
     },
     {
      "name": "Snare drum",
-     "file": "files/jungle-express/snare-drum.pdf"
+     "file": "files/jungle-express/snare-drum.pdf",
+     "voice": "snare"
     },
     {
      "name": "Tamboerijn",
-     "file": "files/jungle-express/tamboerijn.pdf"
+     "file": "files/jungle-express/tamboerijn.pdf",
+     "voice": "tamb"
     },
     {
      "name": "Tenor drum",
-     "file": "files/jungle-express/tenor-drum.pdf"
+     "file": "files/jungle-express/tenor-drum.pdf",
+     "voice": "tenor"
     },
     {
      "name": "Tim Toms",
-     "file": "files/jungle-express/tim-toms.pdf"
+     "file": "files/jungle-express/tim-toms.pdf",
+     "voice": "tim"
     }
    ],
    "bpm": [
@@ -506,7 +514,8 @@ window.DATA = {
    ],
    "levels": [
     "gevorderd"
-   ]
+   ],
+   "score": "score/jungle-express.json"
   },
   {
    "id": "marsvaardig-junior",

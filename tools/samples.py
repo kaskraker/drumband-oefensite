@@ -4,7 +4,9 @@ Gebruik: python3 tools/samples.py /pad/naar/VCSL
 """
 import json, subprocess, sys, numpy as np
 SR = 32000
-BASE = sys.argv[1].rstrip('/') + '/Membranophones/Struck Membranophones/'
+ROOT = sys.argv[1].rstrip('/') + '/'
+BASE = ROOT + 'Membranophones/Struck Membranophones/'
+IDIO = '../../Idiophones/Struck Idiophones/'   # relatief t.o.v. BASE
 SN = 'Legacy Snares/drum3_marching/snare3_'
 S1 = 'Snare Drum, Modern 1/Snare2_HitSN_'                     # moderne snaredrum mét snaren: voller, langere naklank
 RO = 'Snare Drum, Rope Tension/Low/RopeSnare_low_ns_Main_'      # zonder snaren: tenor/veldtrommel
@@ -21,6 +23,17 @@ LIST = {
     # Forte = dezelfde slag, luider afgespeeld.
     'bass1a':  (BD + 'v3_rr1_Sum.wav', .75, 'bass'), 'bass2a': (BD + 'v5_rr1_Sum.wav', .75, 'bass'),
     'bass3a':  (BD + 'v5_rr2_Sum.wav', .75, 'bass'),
+    # extra slagwerk (Jungle Express)
+    'doffe1':  ('Legacy Snares/drum1/snare1_nosnare_mf_rr1.wav', .45, 'doffe'),
+    'doffe2':  ('Legacy Snares/drum1/snare1_nosnare_f_rr2.wav', .5, 'doffe'),
+    'bongoH1': ('Bongos/BongoH_Hit1_v2_rr1_Mid.wav', .35, 'bongo'), 'bongoH2': ('Bongos/BongoH_Hit1_v3_rr1_Mid.wav', .35, 'bongo'),
+    'bongoL1': ('Bongos/BongoL_Hit1_v2_rr1_Mid.wav', .4, 'bongo'), 'bongoL2': ('Bongos/BongoL_Hit1_v3_rr1_Mid.wav', .4, 'bongo'),
+    'timH':    ('Legacy Toms/tenor_higher/tenorH_f_rr1.wav', .55, 'tim'),
+    'timM':    ('Legacy Toms/tenor_lower/tenor_f_rr1.wav', .6, 'tim'),
+    'timL':    ('Tom 2/Stick/TomL_HitS_v3_rr1_Mid.wav', .65, 'tim'),
+    'tamb1':   (IDIO + 'Tambourine 1/Tamb1_Hit_v1_rr1_Mid.wav', .45, 'tamb'), 'tamb2': (IDIO + 'Tambourine 1/Tamb1_Hit_v2_rr1_Mid.wav', .5, 'tamb'),
+    'bekken1': (IDIO + 'Clash Cymbals 1/cymbal_crash1_short1.wav', .7, 'bekken'),
+    'bekken2': (IDIO + 'Clash Cymbals 1/cymbal_crash1_mf1.wav', 1.4, 'bekken'),
 }
 
 # bas: dieper (+6 dB rond 100 Hz) en minder hol (-5 dB rond 500 Hz)

@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 
-var NAMES = {snare:'snare', bas:'bas', tenor:'tenor'};
+var NAMES = {snare:'snare', bas:'bas', tenor:'tenor', doffe:'doffe drum', bongo:"bongo's", tim:'tim toms', tamb:'tamboerijn', bekken:'bekken'};
 var LOOK = 0.15;                      // zoveel seconden vooruit inplannen
 var store = {get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}, set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var shared = {ctx:null, buf:null, map:null, loading:null, scores:{}};
@@ -29,8 +29,8 @@ function ctx(){
 function loadSamples(){
   if(shared.loading) return shared.loading;
   shared.loading = Promise.all([
-    fetch('audio/drums.json?v=4').then(function(r){return r.json()}),
-    fetch('audio/drums.wav?v=4').then(function(r){return r.arrayBuffer()})
+    fetch('audio/drums.json?v=5').then(function(r){return r.json()}),
+    fetch('audio/drums.wav?v=5').then(function(r){return r.arrayBuffer()})
   ]).then(function(res){
     shared.map = res[0];
     return new Promise(function(ok, bad){ ctx().decodeAudioData(res[1], ok, bad) });
@@ -88,7 +88,7 @@ Player.prototype.render = function(){
     '<div class="pl-opts">'+
       '<span class="pl-lbl">Je hoort</span>'+
       '<button type="button" class="pl-tog" data-pl="mine" aria-pressed="'+P.mine+'">'+cap(NAMES[P.voice])+'</button>'+
-      '<button type="button" class="pl-tog" data-pl="all" aria-pressed="'+P.all+'">'+cap(others.join(' en '))+'</button>'+
+      '<button type="button" class="pl-tog" data-pl="all" aria-pressed="'+P.all+'">'+(others.length>2 ? 'De anderen' : cap(others.join(' en ')))+'</button>'+
       '<button type="button" class="pl-tog" data-pl="click" aria-pressed="'+P.click+'">Metronoom</button>'+
       '<span class="pl-sep" aria-hidden="true"></span>'+
       '<button type="button" class="pl-tog" data-pl="loop" aria-pressed="false">Lijn herhalen</button>'+
@@ -250,6 +250,16 @@ Player.prototype.note = function(voice, n, t, mine){
     else name = v < .6 ? 'snare2a' : (rr ? 'snare3a' : 'snare3b');
   } else if(voice === 'tenor'){
     name = v < .6 ? 'tenor1a' : (rr ? 'tenor2a' : 'tenor2b'); vol *= 1.3;
+  } else if(voice === 'doffe'){
+    if(n[2] === 'r'){ name = 'rim'; vol *= 1.1 } else { name = v < .6 ? 'doffe1' : 'doffe2'; vol *= 1.2 }
+  } else if(voice === 'bongo'){
+    name = (n[2] === 'h' ? 'bongoH' : 'bongoL') + (v < .6 ? '1' : '2'); vol *= 1.2;
+  } else if(voice === 'tim'){
+    name = n[2] === 'h' ? 'timH' : n[2] === 'm' ? 'timM' : 'timL'; vol *= 1.2;
+  } else if(voice === 'tamb'){
+    name = v < .6 ? 'tamb1' : 'tamb2';
+  } else if(voice === 'bekken'){
+    name = n[3] || v > .85 ? 'bekken2' : 'bekken1'; vol *= .9;
   } else {
     name = v < .5 ? 'bass1a' : (rr ? 'bass2a' : 'bass3a'); vol *= 1.6;
   }
