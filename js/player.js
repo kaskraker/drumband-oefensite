@@ -39,7 +39,7 @@ function loadSamples(){
   return shared.loading;
 }
 function loadScore(url){
-  if(!shared.scores[url]) shared.scores[url] = fetch(url).then(function(r){ if(!r.ok) throw r; return r.json() });
+  if(!shared.scores[url]) shared.scores[url] = fetch(url, {cache:'no-cache'}).then(function(r){ if(!r.ok) throw r; return r.json() });
   return shared.scores[url];
 }
 
