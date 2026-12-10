@@ -80,12 +80,10 @@ for name,v in VOICE.items():
                 out.append([round(n['time']-.07,4),round(vel*.6,2),kind,0]); continue
             out.append([round(n['time'],4),round(vel,2),kind,acc])
             if n['trem']:
-                # gesloten roffel: dichte, wat onregelmatige slagen die naar de volgende noot toe groeien
-                nxt=[o for o in onsets if o>n['time']+1e-6]; end=nxt[0] if nxt else 2.0
-                step=1/16; t=n['time']+step; i=0
+                # twee streepjes door een achtste: vier 32ste nootjes binnen de waarde van de noot
+                step=.125; t=n['time']+step; end=n['time']+n['dur']; i=1
                 while t<end-1e-6:
-                    fr=(t-n['time'])/max(step,end-n['time'])
-                    out.append([round(t,4),round(base*(.62+.18*fr)*(1 if i%2 else .9),2),kind,0]); t+=step; i+=1
+                    out.append([round(t,4),round(base*(.84 if i%2 else .9),2),kind,0]); t+=step; i+=1
             stats[(v,kind)]=stats.get((v,kind),0)+1
         out.sort(key=lambda x:x[0]); parts[v].append(out)
 marks={2:'1',11:'2',20:'3',29:'4',38:'5',47:'6'}
