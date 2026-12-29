@@ -38,12 +38,21 @@ window.DATA = {
   {
    "datum": "2027-01-02",
    "titel": "Start 2de semester",
-   "voor": "allen"
+   "voor": "allen",
+   "tekst": "We starten het tweede semester met een opendeurrepetitie van 16.30u tot 17.30u. Wie wil, mag blijven kijken naar de gevorderden, tot 18.30u."
+  },
+  {
+   "datum": "2027-01-09",
+   "titel": "Instapmoment nieuwe leden",
+   "voor": "allen",
+   "uur": "16u – 17.30u",
+   "tekst": "Ken je iemand die graag wil komen trommelen? Maak gerust wat reclame. Voor meer info kunnen ze terecht bij Lore, Kristof of Kasper."
   },
   {
    "datum": "2027-01-10",
    "titel": "Nieuwjaarsreceptie",
-   "voor": "allen"
+   "voor": "allen",
+   "uur": "11.30u"
   },
   {
    "datum": "2027-01-30",
@@ -56,9 +65,44 @@ window.DATA = {
    "datum": "2027-03-20",
    "titel": "Teambuilding",
    "voor": "allen"
+  },
+  {
+   "datum": "2027-03-21",
+   "titel": "Algemene Vergadering",
+   "voor": "allen",
+   "tekst": "Algemene Vergadering van de vereniging."
+  },
+  {
+   "datum": "2027-04-10",
+   "titel": "Voorjaarsconcert – thema Koers",
+   "voor": "allen",
+   "optreden": true,
+   "programma": []
+  },
+  {
+   "datum": "2027-07-04",
+   "titel": "KVI Zomert",
+   "voor": "allen"
+  },
+  {
+   "datum": "2027-11-20",
+   "titel": "Najaarsconcert(en)",
+   "voor": "allen",
+   "tekst": "In het weekend van 20 en 21 november. Meer info volgt."
   }
  ],
  "nieuws": [
+  {
+   "datum": "2026-12-11",
+   "bron": "Nieuwsbrief december",
+   "titel": "Instapmoment, teambuilding en bibbertocht",
+   "voor": "allen",
+   "tekst": [
+    "Op zaterdag 2 januari starten we opnieuw met een opendeurrepetitie, en op zaterdag 9 januari is er een instapmoment voor nieuwe leden. Maak gerust wat reclame!",
+    "Zet 20 maart al in het rood in jullie agenda: dan is het teambuilding. Hou de namiddag en de avond vrij, meer info volgt.",
+    "Op 30 januari nemen we deel aan de bibbertocht (gevorderden), 's avonds. Wie de poll nog niet invulde, doet dat best zo snel mogelijk."
+   ]
+  },
   {
    "datum": "2026-11-12",
    "bron": "Nieuwsbrief november",
